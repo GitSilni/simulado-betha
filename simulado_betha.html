@@ -78,6 +78,11 @@ select{width:100%;background:#0f1830;color:var(--txt);border:1px solid var(--lin
 .rev.ok{background:rgba(48,164,108,.1);border-color:rgba(48,164,108,.5)}
 .rev.bad{background:rgba(229,72,77,.1);border-color:rgba(229,72,77,.5)}
 .rev .meta{font-size:12px;color:var(--mut);margin:2px 0 6px}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.sum a{min-width:34px;padding:5px 0;text-align:center;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;color:#fff}
+.sum a.ok{background:rgba(48,164,108,.55)}
+.sum a.bad{background:rgba(229,72,77,.55)}
+.sum a.to{background:#4b5563}
 .kbd{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
 footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
 @media(max-width:560px){.score strong{font-size:24px}.stat{grid-template-columns:1fr 70px 44px}}
@@ -115,8 +120,14 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
             <option value="0">Sem tempo (estudo)</option>
           </select>
         </div>
+        <div>
+          <label class="f" for="cfgFb">Mostrar se a resposta está certa ou errada</label>
+          <select id="cfgFb">
+            <option value="1">Ao longo do teste (após cada resposta)</option>
+            <option value="0">Só no fim do teste (resumo final)</option>
+          </select>
+        </div>
         <div style="display:flex;flex-direction:column;gap:9px;justify-content:center">
-          <label class="chk"><input type="checkbox" id="cfgFb"> Correcção imediata (mostra a resposta certa e a explicação)</label>
           <label class="chk"><input type="checkbox" id="cfgFree"> Modo livre (todos os níveis desbloqueados)</label>
         </div>
       </div>
@@ -155,6 +166,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
           <div class="muted">Pergunta <b id="qNum" style="color:var(--gold)">1</b> de <b id="qTot">0</b></div>
         </div>
         <div class="row">
+          <span id="qTally" class="badge"></span>
           <span id="qLvl" class="badge"></span>
           <div id="timer" class="timer">⏱ 60s</div>
         </div>
@@ -195,11 +207,11 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
     </div>
     <div class="panel">
       <div class="row" style="justify-content:space-between">
-        <h2 style="margin:0">📖 Revisão</h2>
-        <div class="row">
-          <label class="chk"><input type="checkbox" id="onlyWrong" onchange="renderReview()"> Só os erros</label>
-        </div>
+        <h2 style="margin:0">📖 Resumo das respostas</h2>
+        <select id="revFilter" onchange="renderReview()" style="max-width:220px"></select>
       </div>
+      <div class="muted" style="margin:10px 0 6px">Clique num número para ir à pergunta. <span style="color:#7ee2ad">■ Certa</span> · <span style="color:#ff9fa2">■ Errada</span> · <span style="color:#9ca3af">■ Sem resposta</span></div>
+      <div class="sum" id="sumGrid"></div>
       <div id="review" style="margin-top:12px"></div>
     </div>
   </section>
@@ -585,7 +597,7 @@ function show(id){ ["home","quiz","result"].forEach(s=>$(s).classList.toggle("hi
    ===================================================================== */
 function renderHome(){
   $("cfgTime").value = String(P.cfg.time);
-  $("cfgFb").checked = P.cfg.fb;
+  $("cfgFb").value = P.cfg.fb ? "1" : "0";
   $("cfgFree").checked = P.cfg.free;
   const g = $("modGrid"); g.innerHTML = "";
   MODS.forEach((m,mi)=>{
@@ -605,7 +617,7 @@ function renderHome(){
   });
 }
 $("cfgTime").onchange = e => { P.cfg.time = +e.target.value; save(); };
-$("cfgFb").onchange = e => { P.cfg.fb = e.target.checked; save(); };
+$("cfgFb").onchange = e => { P.cfg.fb = e.target.value==="1"; save(); };
 $("cfgFree").onchange = e => { P.cfg.free = e.target.checked; save(); renderHome(); };
 function resetProgress(){ if(confirm("Apagar todo o progresso guardado?")){ P.best={}; save(); renderHome(); } }
 
@@ -648,6 +660,7 @@ function showQ(){
   $("qNum").textContent=S.i+1;
   $("prog").style.width=(S.i/S.qs.length*100)+"%";
   $("qLvl").textContent=`Nível ${q.l+1} · ${LV[q.l]}`; $("qLvl").className=`badge lv${q.l}`;
+  updTally();
   $("qMod").textContent=`${MODS[q.mi].icon} ${MODS[q.mi].nome}`;
   $("qText").textContent=q.t;
   $("explain").innerHTML="";
@@ -690,7 +703,15 @@ function reveal(){
   const head = ok ? "✅ Correcto!" : (u===-1 ? "⏱ Tempo esgotado." : "❌ Errado.");
   const body = (ok?"":` Resposta certa: <b>${LETTERS[q.ans]}. ${esc(q.opts[q.ans])}</b>.`) + (q.e?`<div style="margin-top:4px">💡 ${esc(q.e)}</div>`:"");
   $("explain").innerHTML=`<div class="explain ${ok?"ok":"bad"}"><b>${head}</b>${body}</div>`;
+  updTally();
   $("nextBtn").disabled=false; $("nextBtn").focus();
+}
+
+function updTally(){
+  const t=$("qTally");
+  if(!P.cfg.fb){ t.textContent="🔒 Correcção no fim"; return; }
+  let ok=0,bad=0; S.ans.forEach((u,i)=>{ if(u===null||(i===S.i&&!S.locked)) return; if(u===S.qs[i].ans) ok++; else bad++; });
+  t.textContent=`✅ ${ok} · ❌ ${bad}`;
 }
 
 function onTimeout(){
@@ -768,24 +789,27 @@ function finish(){
   B.push(`<button class="btn ghost" onclick="renderHome();show('home')">🏠 Início</button>`);
   $("rBtns").innerHTML=B.join("");
 
-  $("onlyWrong").checked=false;
+  const nTo=qs.filter((q,i)=>S.ans[i]===-1).length;
+  $("revFilter").innerHTML=`<option value="all">Todas (${n})</option><option value="ok">Só as certas (${ok})</option><option value="bad">Só as erradas (${n-ok})</option>`+(nTo?`<option value="to">Sem resposta (${nTo})</option>`:"");
+  $("sumGrid").innerHTML=qs.map((q,i)=>{const u=S.ans[i],c=u===q.ans?"ok":u===-1?"to":"bad";return `<a href="#rev${i}" class="${c}" title="${c==="ok"?"Certa":c==="to"?"Sem resposta":"Errada"}">${i+1}</a>`;}).join("");
+  $("sumGrid").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();$("revFilter").value="all";renderReview();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth",block:"center"});};
   renderReview();
   show("result");
 }
 
 function renderReview(){
-  const only=$("onlyWrong").checked;
+  const f=$("revFilter").value||"all";
   $("review").innerHTML=S.qs.map((q,i)=>{
     const u=S.ans[i], ok=u===q.ans;
-    if(only&&ok) return "";
-    return `<div class="rev ${ok?"ok":"bad"}">
-      <div><b style="color:var(--gold)">${i+1}.</b> <b>${esc(q.t)}</b></div>
+    if((f==="ok"&&!ok)||(f==="bad"&&ok)||(f==="to"&&u!==-1)) return "";
+    return `<div class="rev ${ok?"ok":"bad"}" id="rev${i}">
+      <div><b style="color:var(--gold)">${i+1}.</b> ${ok?"✅":"❌"} <b>${esc(q.t)}</b></div>
       <div class="meta">${MODS[q.mi].icon} ${esc(MODS[q.mi].nome)} · <span class="lv${q.l}">${LV[q.l]}</span></div>
       <div>A sua resposta: <b style="color:${ok?"#7ee2ad":"#ff9fa2"}">${u>=0?LETTERS[u]+". "+esc(q.opts[u]):"⏱ Tempo esgotado"}</b></div>
       ${ok?"":`<div>Resposta certa: <b style="color:#7ee2ad">${LETTERS[q.ans]}. ${esc(q.opts[q.ans])}</b></div>`}
       ${q.e?`<div class="muted" style="margin-top:4px">💡 ${esc(q.e)}</div>`:""}
     </div>`;
-  }).join("") || '<p class="muted">Sem erros — parabéns! 🎉</p>';
+  }).join("") || `<p class="muted">${f==="ok"?"Nenhuma resposta certa.":"Sem erros — parabéns! 🎉"}</p>`;
 }
 
 function retryWrong(){
