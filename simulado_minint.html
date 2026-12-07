@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado MININT — Quiz por Módulos (Básico → Avançado)</title>
+<style>
+:root{--bg:#0b1324;--panel:#121c33;--panel2:#18243f;--line:#26365a;--txt:#e8edf7;--mut:#93a1bd;--gold:#f2c230;--red:#e5484d;--green:#30a46c;--blue:#3b82f6;--orange:#f59e0b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#1b2d5a 0,#0b1324 65%) fixed;color:var(--txt);min-height:100vh;line-height:1.45}
+.flag{height:6px;background:linear-gradient(#c8102e 50%,#111 50%)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 70px}
+header{text-align:center;margin-bottom:22px}
+header h1{margin:0;color:var(--gold);font-size:clamp(26px,5vw,40px)}
+header p{margin:4px 0 0;color:var(--mut)}
+.panel{background:rgba(18,28,51,.88);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.panel h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.muted{color:var(--mut);font-size:14px}
+.hidden{display:none!important}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer;transition:.15s;color:#fff;background:var(--blue);font-family:inherit}
+.btn:hover:not(:disabled){filter:brightness(1.12)}
+.btn:disabled{background:#3a4762;color:#8d98ad;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:#1a1a1a}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.red{background:var(--red)}
+.btn.green{background:var(--green)}
+.btn.sm{padding:7px 11px;font-size:13px}
+.btn.block{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.mod{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.mod h3{margin:0 0 2px;font-size:17px}
+.mod .count{font-size:12px;color:var(--mut);margin-bottom:10px}
+.lvl{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:7px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1830;color:var(--txt);cursor:pointer;font-family:inherit;font-size:14px;text-align:left}
+.lvl:hover:not(:disabled){border-color:var(--gold)}
+.lvl:disabled{opacity:.45;cursor:not-allowed}
+.lvl .tag{font-size:12px;padding:2px 8px;border-radius:99px;background:#24314f;white-space:nowrap}
+.tag.ok{background:rgba(48,164,108,.25);color:#7ee2ad}
+.tag.no{background:rgba(229,72,77,.22);color:#ff9fa2}
+.dots{display:inline-flex;gap:3px;margin-right:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#33415f;display:inline-block}
+.dots i.on{background:var(--gold)}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label.f{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
+select{width:100%;background:#0f1830;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:14px;font-family:inherit}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{accent-color:var(--gold);width:17px;height:17px}
+.bar{height:8px;background:#22304f;border-radius:99px;overflow:hidden}
+.bar>div{height:100%;background:var(--gold);transition:width .3s}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.badge{font-size:12px;padding:4px 10px;border-radius:99px;background:#24314f;color:var(--gold);font-weight:700}
+.lv0{color:#7ee2ad}.lv1{color:#ffd27a}.lv2{color:#ff9fa2}
+.timer{background:var(--blue);padding:6px 12px;border-radius:9px;font-weight:800;min-width:76px;text-align:center}
+.timer.warn{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{background:#dc2626}50%{background:#7f1d1d}}
+.qtext{font-size:clamp(17px,2.4vw,21px);font-weight:600;margin:4px 0 16px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;margin-bottom:9px;border-radius:11px;border:1px solid var(--line);background:#1c2947;color:var(--txt);cursor:pointer;font-size:15px;font-family:inherit;transition:.12s}
+.opt:hover:not(:disabled){transform:translateX(4px);border-color:#4b6196}
+.opt b{color:var(--gold);min-width:20px}
+.opt.none b{color:#ff8a8d}
+.opt.sel{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+.opt.sel b{color:#1a1a1a}
+.opt.right{background:rgba(48,164,108,.3);border-color:var(--green)}
+.opt.wrong{background:rgba(229,72,77,.3);border-color:var(--red)}
+.opt:disabled{cursor:default}
+.explain{margin-top:8px;padding:12px 14px;border-radius:10px;font-size:14px;border-left:4px solid}
+.explain.ok{background:rgba(48,164,108,.14);border-color:var(--green)}
+.explain.bad{background:rgba(229,72,77,.12);border-color:var(--red)}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.score div{background:#0f1830;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.score small{color:var(--mut);display:block}
+.score strong{font-size:30px}
+.stat{display:grid;grid-template-columns:1fr 120px 52px;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+.rev{border-radius:11px;padding:12px;margin-bottom:10px;border:1px solid;font-size:14px}
+.rev.ok{background:rgba(48,164,108,.1);border-color:rgba(48,164,108,.5)}
+.rev.bad{background:rgba(229,72,77,.1);border-color:rgba(229,72,77,.5)}
+.rev .meta{font-size:12px;color:var(--mut);margin:2px 0 6px}
+.kbd{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
+@media(max-width:560px){.score strong{font-size:24px}.stat{grid-template-columns:1fr 70px 44px}}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<div class="wrap">
+  <header>
+    <h1>🇦🇴 Simulado MININT</h1>
+    <p>Quiz por módulos — do nível Básico ao Avançado</p>
+    <p class="muted">Pela Pátria, Sempre!</p>
+  </header>
+
+  <!-- ================= INÍCIO ================= -->
+  <section id="home">
+    <div class="panel">
+      <h2>📋 Como funciona</h2>
+      <div class="muted" style="font-size:14.5px">
+        Cada módulo tem <b>3 níveis</b>: <span class="lv0">Básico</span> → <span class="lv1">Intermédio</span> → <span class="lv2">Avançado</span>.
+        Para desbloquear o nível seguinte precisa de obter pelo menos <b>70%</b> no anterior (ou active o <b>Modo livre</b>).
+        Todas as perguntas incluem a opção <b>«Nenhuma das anteriores»</b> — e às vezes é ela a resposta certa. O progresso fica guardado neste navegador.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>⚙️ Configurações</h2>
+      <div class="cfg">
+        <div>
+          <label class="f" for="cfgTime">Tempo por pergunta</label>
+          <select id="cfgTime">
+            <option value="30">30 segundos (difícil)</option>
+            <option value="60">60 segundos (normal)</option>
+            <option value="90">90 segundos (fácil)</option>
+            <option value="0">Sem tempo (estudo)</option>
+          </select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;justify-content:center">
+          <label class="chk"><input type="checkbox" id="cfgFb"> Correcção imediata (mostra a resposta certa e a explicação)</label>
+          <label class="chk"><input type="checkbox" id="cfgFree"> Modo livre (todos os níveis desbloqueados)</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>📚 Módulos</h2>
+      <div class="grid" id="modGrid"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🏁 Prova Completa (todos os módulos)</h2>
+      <p class="muted" style="margin-top:0">As perguntas aparecem por ordem de dificuldade: primeiro todas as de nível Básico, depois Intermédio e por fim Avançado (baralhadas dentro de cada nível).</p>
+      <div class="row">
+        <select id="fullN" style="max-width:320px">
+          <option value="3">3 por nível de cada módulo (54 perguntas)</option>
+          <option value="5" selected>5 por nível de cada módulo (90 perguntas)</option>
+          <option value="10">10 por nível de cada módulo (180 perguntas)</option>
+          <option value="0">Todas as perguntas do banco</option>
+        </select>
+        <button class="btn gold" onclick="startFull()">🚀 Iniciar Prova Completa</button>
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost sm" onclick="resetProgress()">🗑️ Apagar progresso</button>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz" class="hidden">
+    <div class="panel">
+      <div class="topbar">
+        <div>
+          <div id="qTitle" style="font-weight:700"></div>
+          <div class="muted">Pergunta <b id="qNum" style="color:var(--gold)">1</b> de <b id="qTot">0</b></div>
+        </div>
+        <div class="row">
+          <span id="qLvl" class="badge"></span>
+          <div id="timer" class="timer">⏱ 60s</div>
+        </div>
+      </div>
+      <div class="bar"><div id="prog" style="width:0%"></div></div>
+    </div>
+
+    <div class="panel fade" id="qBox">
+      <div class="muted" id="qMod"></div>
+      <div class="qtext" id="qText"></div>
+      <div id="opts"></div>
+      <div id="explain"></div>
+    </div>
+
+    <div class="row">
+      <button class="btn ghost" onclick="quitQuiz()">✖ Sair</button>
+      <button id="nextBtn" class="btn" style="flex:1" onclick="nextQ()" disabled>Próxima ➡</button>
+    </div>
+    <div class="kbd">Atalhos: teclas A–E ou 1–5 para responder · Enter para avançar</div>
+  </section>
+
+  <!-- ================= RESULTADO ================= -->
+  <section id="result" class="hidden">
+    <div class="panel">
+      <h2 style="text-align:center;font-size:24px">🏁 Resultado</h2>
+      <div id="rTitle" class="muted" style="text-align:center;margin:-6px 0 14px"></div>
+      <div class="score">
+        <div><small>Acertos</small><strong id="rOk" style="color:#7ee2ad">0</strong></div>
+        <div><small>Erros</small><strong id="rBad" style="color:#ff9fa2">0</strong></div>
+        <div><small>Percentagem</small><strong id="rPct" style="color:var(--gold)">0%</strong></div>
+      </div>
+      <div id="rMsg" style="text-align:center;font-size:17px;margin-bottom:14px"></div>
+      <div class="row" id="rBtns" style="justify-content:center"></div>
+    </div>
+    <div class="panel">
+      <h2>📊 Desempenho por módulo e nível</h2>
+      <div id="rStats"></div>
+    </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">📖 Revisão</h2>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="onlyWrong" onchange="renderReview()"> Só os erros</label>
+        </div>
+      </div>
+      <div id="review" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <footer>Simulado de estudo — não substitui a legislação oficial. Confirme sempre os dados actualizados (nomes de titulares, datas e números) nas fontes oficiais.</footer>
+</div>
+
+<script>
+/* =====================================================================
+   BANCO DE PERGUNTAS
+   Formato: ["pergunta", ["A","B","C","D"], índice_correcto, "explicação (opcional)"]
+   índice 0–3 = uma das opções; 4 = «Nenhuma das anteriores»
+   ===================================================================== */
+const MODS = [
+/* ---------------------------------------------------------------- I */
+{id:"hist", icon:"📜", nome:"História de Angola", lv:[
+ [ // Básico
+  ["Em que data foi proclamada a Independência de Angola?",["4 de Fevereiro de 1961","11 de Novembro de 1975","4 de Abril de 2002","17 de Setembro de 1975"],1],
+  ["Quem proclamou a Independência de Angola?",["José Eduardo dos Santos","Holden Roberto","António Agostinho Neto","Jonas Savimbi"],2],
+  ["Qual foi a potência colonial que ocupou Angola até 1975?",["Reino Unido","França","Portugal","Bélgica"],2],
+  ["Qual é a capital de Angola?",["Benguela","Huambo","Luanda","Lubango"],2],
+  ["Qual é a moeda oficial de Angola?",["Franco","Kwanza","Rand","Escudo"],1],
+  ["Qual é a língua oficial de Angola?",["Francês","Inglês","Português","Umbundu"],2],
+  ["Quais foram os três principais movimentos de libertação nacional?",["MPLA, FNLA e UNITA","MPLA, PAIGC e FRELIMO","FNLA, SWAPO e ANC","UNITA, RENAMO e MPLA"],0],
+  ["O que se comemora a 4 de Fevereiro?",["O Dia da Paz","O Início da Luta Armada de Libertação Nacional","O Dia dos Heróis Nacionais","A Independência Nacional"],1],
+  ["O que se comemora a 4 de Abril?",["A Independência Nacional","O Dia dos Heróis Nacionais","O Início da Luta Armada","A criação do MININT"],4,"O 4 de Abril é o Dia da Paz e da Reconciliação Nacional (fim do conflito armado, em 2002)."],
+  ["O 17 de Setembro, data do nascimento de Agostinho Neto, é celebrado como:",["Dia da Paz","Dia do Fundador da Nação e dos Heróis Nacionais","Dia da Independência","Dia da Juventude"],1],
+  ["Quem foi o primeiro Presidente de Angola?",["José Eduardo dos Santos","Agostinho Neto","Jonas Savimbi","Holden Roberto"],1],
+  ["Quem sucedeu a Agostinho Neto na Presidência?",["João Lourenço","José Eduardo dos Santos","Marcolino Moco","Bornito de Sousa"],1],
+  ["Quem é o actual Presidente da República de Angola?",["José Eduardo dos Santos","Agostinho Neto","João Lourenço","Manuel Homem"],2],
+  ["Em que ano Angola celebrou 50 anos de Independência?",["2015","2020","2025","2030"],2],
+  ["Em que região de África se situa Angola?",["África Ocidental","África Oriental","África Austral","África Setentrional"],2,"Angola pertence à África Austral e é membro da SADC."],
+ ],
+ [ // Intermédio
+  ["O MPLA foi fundado em:",["1956","1961","1962","1975"],0],
+  ["A UNITA foi fundada em 1966 por:",["Agostinho Neto","Holden Roberto","Jonas Savimbi","Nito Alves"],2],
+  ["A FNLA foi liderada historicamente por:",["Agostinho Neto","Holden Roberto","Jonas Savimbi","Lúcio Lara"],1],
+  ["Os Acordos de Alvor foram assinados em:",["Janeiro de 1975","Novembro de 1975","Abril de 2002","Fevereiro de 1961"],0],
+  ["Alvor, onde foram assinados os acordos de 1975, situa-se em:",["Angola","Portugal","Brasil","Congo"],1],
+  ["Os Acordos de Alvor estabeleceram:",["O fim da guerra civil","As bases da transição para a independência","A nova divisão administrativa","A criação do MININT"],1],
+  ["A Revolução de 25 de Abril de 1974, que abriu caminho à descolonização, ocorreu em:",["Angola","Portugal","Moçambique","Brasil"],1],
+  ["O Governo de Transição de 1975 era composto por:",["MPLA, FNLA e UNITA (com Portugal)","MPLA, PAIGC e FRELIMO","Apenas o MPLA","Apenas a FNLA"],0],
+  ["Qual é a Lei Fundamental actualmente em vigor?",["Lei Constitucional de 1975","Lei Constitucional de 1992","Constituição de 2010","Carta Constitucional de 2002"],2],
+  ["O conflito armado interno terminou em:",["1975","1991","1994","2002"],3],
+  ["Agostinho Neto faleceu em:",["1975","1979","1985","1991"],1],
+  ["José Eduardo dos Santos governou Angola durante cerca de:",["10 anos","20 anos","38 anos","45 anos"],2,"De 1979 a 2017."],
+  ["João Lourenço foi eleito Presidente pela primeira vez em:",["2012","2017","2022","2025"],1],
+  ["A guerra civil angolana (1975–2002) durou aproximadamente:",["15 anos","20 anos","27 anos","40 anos"],2],
+  ["As primeiras eleições multipartidárias em Angola realizaram-se em:",["1975","1980","1992","2002"],2],
+  ["O Hino Nacional «Angola Avante» foi adoptado em:",["1961","1975","1992","2010"],1],
+ ],
+ [ // Avançado
+  ["Diogo Cão chegou à foz do rio Zaire (Congo) em:",["1482","1576","1665","1885"],0],
+  ["Paulo Dias de Novais fundou São Paulo da Assunção de Luanda em:",["1482","1576","1665","1885"],1],
+  ["A Batalha de Ambuíla (Mbwila), entre o Reino do Kongo e os portugueses, ocorreu em:",["1482","1576","1665","1885"],2],
+  ["A Conferência de Berlim (1884–1885) tratou:",["Da partilha de África entre as potências europeias","Da independência de Angola","Da criação da ONU","Do fim da escravatura no Brasil"],0],
+  ["O Tratado de Simulambuco (1885) relaciona-se com:",["Cabinda","Luanda","Benguela","Namibe"],0],
+  ["A Rainha Njinga Mbandi notabilizou-se por:",["Fundar o MPLA","Resistir à ocupação portuguesa nos reinos do Ndongo e Matamba","Assinar os Acordos de Alvor","Ser a primeira Presidente"],1],
+  ["Mandume ya Ndemufayo foi rei dos:",["Bakongo","Ovimbundu","Kwanyama (Ovambo), no sul de Angola","Tchokwe"],2],
+  ["Kimpa Vita foi uma profetisa e líder religiosa do Reino do:",["Ndongo","Kongo","Matamba","Lunda"],1],
+  ["O nome «Angola» deriva de:",["Ngola, título dos reis do Ndongo","Nome de uma árvore","Nome de um rio","Uma palavra portuguesa"],0],
+  ["A revolta da Baixa de Cassanje, contra o cultivo forçado do algodão, ocorreu em:",["Janeiro de 1961","Fevereiro de 1975","Março de 1975","Abril de 2002"],0],
+  ["O ataque às cadeias de 4 de Fevereiro de 1961 ocorreu em:",["Luanda","Benguela","Huambo","Malanje"],0],
+  ["Os Acordos de Bicesse (1991) foram assinados em:",["Angola","Portugal","EUA","África do Sul"],1],
+  ["O Protocolo de Lusaka (1994) foi assinado em:",["Portugal","Zâmbia","Namíbia","Angola"],1],
+  ["O entendimento que pôs fim ao conflito armado em 2002 ficou conhecido como:",["Acordos de Alvor","Acordos de Bicesse","Memorando de Entendimento do Luena","Protocolo de Lusaka"],2],
+  ["A revisão constitucional de 1991/1992 introduziu em Angola:",["O multipartidarismo","A monarquia","O partido único","O regime militar"],0],
+  ["A primeira Lei Constitucional (1975) tinha inspiração:",["Liberal","Socialista","Monárquica","Federalista"],1],
+ ]
+]},
+
+/* ---------------------------------------------------------------- II */
+{id:"pol", icon:"🏛️", nome:"Organização Política", lv:[
+ [ // Básico
+  ["São símbolos nacionais de Angola:",["Bandeira, Insígnia e Hino Nacional","Bandeira, Moeda e Hino","Insígnia, Passaporte e Hino","Bandeira, Brasão e Selos"],0],
+  ["Como se chama o Hino Nacional de Angola?",["Pátria Amada","Angola Avante","Hino da Liberdade","Marcha de Angola"],1],
+  ["A faixa vermelha da Bandeira simboliza:",["O continente africano","A paz","O sangue derramado na luta pela libertação e defesa da Pátria","As riquezas minerais"],2],
+  ["A faixa preta da Bandeira simboliza:",["O luto nacional","O continente africano","A noite da colonização","O petróleo"],1],
+  ["A cor amarela dos símbolos da Bandeira representa:",["A paz","A riqueza do país","O sol do deserto","A agricultura"],1],
+  ["Qual é a forma de governo de Angola?",["Parlamentar","Semi-presidencial","Presidencialista","Monárquica"],2],
+  ["A Assembleia Nacional angolana é:",["Bicameral","Unicameral","Tricameral","Apenas consultiva"],1],
+  ["Quantos Deputados compõem a Assembleia Nacional?",["130","180","220","270"],2],
+  ["Desde 1 de Janeiro de 2025, quantas províncias tem Angola?",["18","19","21","24"],2],
+  ["Antes da nova divisão (2025), Angola tinha:",["15 províncias","18 províncias","20 províncias","22 províncias"],1],
+  ["O mandato do Presidente da República é de:",["4 anos","5 anos","6 anos","7 anos"],1],
+  ["O Conselho de Ministros é presidido por:",["O Vice-Presidente","O Presidente da Assembleia Nacional","O Presidente da República","O Primeiro-Ministro"],2],
+  ["Qual destes cargos NÃO existe no sistema político angolano actual?",["Primeiro-Ministro","Presidente da República","Vice-Presidente","Ministro"],0],
+  ["Em Angola, o direito de voto adquire-se aos:",["16 anos","18 anos","21 anos","25 anos"],1],
+  ["Segundo a Constituição, a soberania reside:",["No Presidente","No partido maioritário","No povo","Nas Forças Armadas"],2],
+ ],
+ [ // Intermédio
+  ["Nos termos do art. 105.º da CRA, são órgãos de soberania:",["PR, Governo e Tribunais","PR, Assembleia Nacional e Tribunais","PR, AN e Conselho de Ministros","AN, Tribunais e Provedor"],1],
+  ["O Presidente da República é:",["Apenas Chefe de Estado","Chefe de Estado, titular do Poder Executivo e Comandante-em-Chefe das FAA","Apenas Chefe de Governo","Presidente honorário"],1],
+  ["Quantos mandatos pode exercer o Presidente da República?",["1","2","3","Ilimitados"],1],
+  ["A idade mínima para ser candidato a Presidente da República é:",["25 anos","30 anos","35 anos","40 anos"],2],
+  ["O poder legislativo é exercido pela:",["Presidência da República","Assembleia Nacional","Procuradoria-Geral","Tribunal Constitucional"],1],
+  ["O poder judicial é exercido pelos:",["Ministros","Deputados","Tribunais","Governadores"],2],
+  ["A letra do Hino Nacional é da autoria de:",["Agostinho Neto","Rui Mingas","Manuel Rui","Pepetela"],2],
+  ["A música do Hino Nacional é da autoria de:",["Manuel Rui","Rui Mingas","Waldemar Bastos","Bonga"],1],
+  ["O lema nacional de Angola é:",["Ordem e Progresso","Deus, Pátria e Família","Virtus Unita Fortior","Unidade, Trabalho, Progresso"],2,"«Virtus Unita Fortior» — a virtude é mais forte quando unida. «Pela Pátria, Sempre!» é o lema do MININT, não o lema nacional."],
+  ["Os Governadores Provinciais são:",["Eleitos directamente","Nomeados pelo Presidente da República","Escolhidos pela Assembleia Nacional","Designados pelas autoridades tradicionais"],1],
+  ["A unidade administrativa imediatamente inferior à província é:",["A comuna","O município","O bairro","O sector"],1],
+  ["A unidade administrativa imediatamente inferior ao município é:",["A província","A comuna","A aldeia","O distrito"],1],
+  ["O Tribunal Constitucional tem a função de:",["Julgar crimes comuns","Fiscalizar a constitucionalidade das normas","Administrar as prisões","Comandar a polícia"],1],
+  ["A fiscalização das finanças públicas compete ao:",["SIC","Tribunal de Contas","Provedor de Justiça","MININT"],1],
+  ["A Procuradoria-Geral da República é dirigida pelo:",["Ministro da Justiça","Presidente do Tribunal Supremo","Procurador-Geral da República","Ministro do Interior"],2],
+  ["O Estado angolano é laico. Isto significa que:",["A religião oficial é a católica","Há separação entre o Estado e as confissões religiosas","O Estado financia todas as igrejas","O Presidente é líder religioso"],1],
+ ],
+ [ // Avançado
+  ["A nova divisão político-administrativa foi aprovada pela:",["Lei n.º 23/10","Lei n.º 14/24, de 5 de Setembro","Decreto Presidencial n.º 32/18","Resolução n.º 27/94"],1],
+  ["Segundo a Lei n.º 14/24, Angola passou a ter:",["21 províncias, 326 municípios e 378 comunas","18 províncias, 164 municípios e 500 comunas","21 províncias, 200 municípios e 300 comunas","24 províncias, 326 municípios e 378 comunas"],0],
+  ["Quantos municípios tem Angola segundo a nova divisão?",["164","180","326","378"],2],
+  ["Quantas comunas tem Angola segundo a nova divisão?",["164","326","378","500"],2],
+  ["A antiga província do Cuando Cubango foi dividida em:",["2 províncias","3 províncias","4 províncias","5 províncias"],0,"Deu origem às províncias do Cuando e do Cubango."],
+  ["Da divisão da antiga província de Luanda resultaram:",["Luanda e Bengo","Luanda e Icolo e Bengo","Luanda e Quiçama","Luanda e Viana"],1],
+  ["Da divisão da antiga província do Moxico resultaram:",["Moxico e Lunda Leste","Moxico e Moxico Leste","Moxico e Cazombo","Moxico e Luena"],1],
+  ["O Vice-Presidente da República é:",["Nomeado livremente pelo PR","Eleito juntamente com o PR, como número dois da lista do partido mais votado","Escolhido pela Assembleia Nacional","Eleito numa votação separada"],1],
+  ["Quem é a actual Vice-Presidente da República?",["Bornito de Sousa","Esperança da Costa","Carolina Cerqueira","Luísa Damião"],1],
+  ["O Provedor de Justiça é:",["Nomeado pelo PR","Eleito pela Assembleia Nacional","Nomeado pelo Tribunal Constitucional","Eleito por sufrágio directo"],1],
+  ["As eleições autárquicas em Angola:",["Realizaram-se em 1992","Realizaram-se em 2008","Realizaram-se em 2024","Ainda não se realizaram"],3],
+  ["A Comissão Nacional Eleitoral (CNE) é responsável por:",["Julgar crimes eleitorais","Organizar, executar e supervisionar os processos eleitorais","Nomear juízes","Elaborar leis"],1],
+  ["O Conselho Superior da Magistratura Judicial é responsável:",["Pela gestão e disciplina dos juízes","Pela nomeação dos governadores","Pela gestão do MININT","Pela emissão de vistos"],0],
+  ["O Tribunal Supremo é:",["A instância judicial superior da jurisdição comum","Um tribunal militar","O tribunal das contas públicas","Um tribunal constitucional"],0],
+  ["Na Bandeira, a estrela simboliza:",["A vitória militar","A solidariedade internacional e o progresso","O partido no poder","O petróleo"],1],
+  ["Na Bandeira, a meia roda dentada simboliza:",["Os camponeses","Os trabalhadores e a produção industrial","O comércio","O turismo"],1],
+  ["Na Bandeira, a catana simboliza:",["Os camponeses e a luta armada","A indústria","A educação","A pesca"],0],
+  ["No exercício das suas funções, os juízes são independentes e estão sujeitos apenas:",["Ao Ministro da Justiça","À Constituição e à lei","Ao Presidente da República","Ao Procurador-Geral"],1],
+ ]
+]},
+
+/* ---------------------------------------------------------------- III */
+{id:"adm", icon:"📂", nome:"Administração Pública", lv:[
+ [ // Básico
+  ["A Administração Pública prossegue fundamentalmente:",["O lucro","O interesse público","O interesse privado","A vontade do partido"],1],
+  ["O princípio da legalidade significa que:",["O administrador pode fazer tudo","A actuação administrativa deve conformar-se à Constituição e à lei","Só os tribunais aplicam a lei","A lei não vincula a Administração"],1],
+  ["Qual NÃO é um princípio da actividade administrativa?",["Legalidade","Imparcialidade","Arbitrariedade","Boa-fé"],2],
+  ["O princípio da imparcialidade impõe:",["Favorecer amigos","Decidir sem favoritismos nem preconceitos","Ignorar o interesse público","Actuar secretamente"],1],
+  ["O princípio da boa-fé exige:",["Enganar o administrado","Lealdade, honestidade e confiança nas relações","Actuar apenas por escrito","Ignorar os prazos"],1],
+  ["O que é a Probidade Administrativa?",["Trabalhar muitas horas","Honestidade, integridade e rectidão no exercício da função","Saber usar computadores","Obediência cega a ordens ilegais"],1],
+  ["O dever de sigilo implica:",["Divulgar toda a informação","Guardar reserva sobre os assuntos de serviço","Publicar documentos classificados","Ignorar a confidencialidade"],1],
+  ["O dever de assiduidade significa:",["Faltar quando se quer","Comparecer regular e continuamente ao serviço","Trabalhar só em casa","Ignorar o horário"],1],
+  ["A cortesia no atendimento ao cidadão é:",["Facultativa","Um dever do agente público","Um favor","Irrelevante"],1],
+  ["O princípio da transparência exige:",["Sigilo absoluto","Publicidade dos actos e acesso à informação","Decisões secretas","Ausência de prestação de contas"],1],
+  ["O acesso à função pública faz-se, em regra, por:",["Nomeação sem critérios","Concurso público, baseado no mérito","Indicação política","Sorteio"],1],
+  ["Que entidade defende os cidadãos contra abusos da Administração?",["O SIC","O Provedor de Justiça","O SME","A Inspeção Geral do MININT"],1],
+  ["A hierarquia administrativa implica:",["Autonomia total dos subordinados","Subordinação dos agentes aos seus superiores","Igualdade entre todos","Ausência de chefias"],1],
+  ["O princípio da proporcionalidade exige que as medidas sejam:",["Excessivas","Adequadas, necessárias e equilibradas","Sempre punitivas","Contrárias à lei"],1],
+  ["Um funcionário recebe do superior uma ordem cujo cumprimento implica a prática de um crime. Deve:",["Cumprir sem questionar","Não cumprir: o dever de obediência cessa nesse caso","Demitir-se imediatamente","Publicar a ordem nas redes sociais"],1],
+ ],
+ [ // Intermédio
+  ["A Administração Pública em sentido orgânico refere-se a:",["A actividade de gestão","O conjunto de órgãos, serviços e agentes","As leis","Os tribunais"],1],
+  ["A Administração Pública em sentido material refere-se a:",["Os edifícios","A actividade desenvolvida na prossecução do interesse público","O pessoal","Os orçamentos"],1],
+  ["A desconcentração administrativa consiste em:",["Transferir atribuições para pessoas jurídicas distintas","Distribuir competências por órgãos e serviços da mesma pessoa jurídica","Privatizar serviços","Extinguir ministérios"],1],
+  ["A descentralização administrativa consiste em:",["Transferir atribuições para entidades com personalidade jurídica própria","Concentrar tudo no ministério","Criar mais direcções centrais","Reduzir funcionários"],0],
+  ["A centralização administrativa caracteriza-se por:",["Decisões concentradas no topo/centro","Autonomia total dos serviços locais","Eleição dos dirigentes locais","Privatização"],0],
+  ["As Delegações Provinciais do MININT são exemplo de:",["Descentralização","Desconcentração","Privatização","Concessão"],1],
+  ["A administração directa do Estado inclui:",["Empresas públicas","Ministérios e as suas direcções","Institutos públicos","Autarquias locais"],1],
+  ["A administração indirecta do Estado inclui:",["Ministérios","Direcções nacionais","Institutos públicos e empresas públicas","Gabinetes ministeriais"],2],
+  ["A Pauta Deontológica do Serviço Público foi aprovada pela:",["Lei n.º 23/10","Resolução n.º 27/94, de 26 de Agosto","Decreto Presidencial n.º 32/18","Lei n.º 14/24"],1],
+  ["O estatuto dos funcionários públicos regula sobretudo:",["Apenas os militares","Os direitos e deveres dos funcionários e agentes administrativos","Apenas os juízes","Apenas os ministros"],1],
+  ["O poder disciplinar é a faculdade de:",["Punir infracções funcionais dos agentes","Prender qualquer cidadão","Encerrar empresas","Censurar a imprensa"],0],
+  ["O poder hierárquico permite ao superior:",["Dar ordens, fiscalizar e exercer a acção disciplinar","Ignorar os subordinados","Criar leis","Julgar crimes"],0],
+  ["A avaliação de desempenho serve para:",["Apenas punir","Aferir o mérito e o desempenho para efeitos de carreira","Aumentar salários automaticamente","Nada"],1],
+  ["A pena disciplinar mais grave aplicável a um funcionário público é, em regra:",["A advertência","A repreensão","A multa","A demissão"],3],
+  ["O princípio da eficiência exige que a Administração actue:",["Com rapidez, qualidade e economia de meios","Gastando o máximo possível","Com processos lentos","Ignorando o cidadão"],0],
+  ["O princípio da eficácia refere-se:",["Ao custo do acto","À capacidade de atingir os resultados pretendidos","À forma do acto","À cor dos documentos"],1],
+ ],
+ [ // Avançado
+  ["São elementos do acto administrativo, entre outros:",["Apenas a assinatura","Competência, forma, objecto, motivo e fim","Apenas a vontade do agente","Aprovação popular"],1],
+  ["A competência administrativa é:",["Livremente renunciável","Irrenunciável e inalienável, salvo delegação prevista na lei","Transferível a qualquer pessoa","Irrelevante"],1],
+  ["A forma do acto administrativo refere-se:",["Ao seu conteúdo","Ao modo como o acto se exterioriza","Ao seu motivo","À sua finalidade"],1],
+  ["A anulação de um acto administrativo fundamenta-se em:",["Inconveniência","Ilegalidade (vício) do acto","Mudança de opinião do agente","Decisão popular"],1],
+  ["A revogação de um acto administrativo fundamenta-se, tipicamente, em:",["Ilegalidade","Razões de conveniência e oportunidade (mérito)","Ordem do Provedor","Prescrição"],1],
+  ["O acto nulo:",["Produz todos os efeitos","Não produz quaisquer efeitos jurídicos, independentemente de declaração","Só pode ser revogado","É sempre válido"],1],
+  ["O acto anulável:",["Nunca produz efeitos","Produz efeitos até ser anulado","É inexistente","É sempre nulo"],1],
+  ["Há desvio de poder quando o acto visa:",["O interesse público","Um fim diferente daquele para que a lei conferiu o poder","O cumprimento da lei","A poupança de recursos"],1],
+  ["O recurso hierárquico é dirigido:",["Ao tribunal","Ao superior hierárquico do autor do acto","Ao Provedor de Justiça","À Assembleia Nacional"],1],
+  ["O recurso contencioso é dirigido:",["Ao superior hierárquico","Aos tribunais (jurisdição administrativa)","Ao Ministro","Ao Presidente"],1],
+  ["Em regra, a falta de decisão da Administração no prazo legal (silêncio) equivale a:",["Deferimento","Indeferimento tácito","Nulidade","Revogação"],1],
+  ["A tutela administrativa consiste:",["No controlo de uma pessoa colectiva pública sobre outra, autónoma","Na subordinação hierárquica","Na fiscalização judicial","Na gestão bancária"],0],
+  ["A superintendência traduz-se no poder de:",["Dar ordens directas e vinculativas a subordinados","Definir orientações e directivas para entidades da administração indirecta","Julgar processos","Legislar"],1],
+  ["Os bens do domínio público são:",["Livremente vendáveis","Inalienáveis, imprescritíveis e impenhoráveis","Sujeitos a usucapião","Penhoráveis"],1],
+  ["O contrato administrativo caracteriza-se por conter:",["Apenas cláusulas civis","Cláusulas exorbitantes que conferem prerrogativas à Administração","Nenhuma cláusula","Apenas cláusulas laborais"],1],
+  ["A comissão de serviço é uma forma de provimento:",["Definitiva","Temporária, típica dos cargos de direcção e chefia","Ilegal","Voluntária e sem prazo"],1],
+  ["A fundamentação dos actos administrativos que afectam direitos dos cidadãos é:",["Facultativa","Obrigatória, indicando os fundamentos de facto e de direito","Proibida","Irrelevante"],1],
+  ["O poder regulamentar destina-se a:",["Criar crimes","Aprovar regulamentos para a boa execução das leis","Rever a Constituição","Nomear juízes"],1],
+ ]
+]},
+
+/* ---------------------------------------------------------------- IV */
+{id:"minint", icon:"🚔", nome:"MININT", lv:[
+ [ // Básico
+  ["Qual é a sigla oficial do Ministério do Interior?",["MININT","MI","MAI","MISP"],0],
+  ["Qual é a missão principal do MININT?",["Gerir a economia","Propor, coordenar e executar a política de ordem interna e segurança pública","Organizar eleições","Gerir as relações diplomáticas"],1],
+  ["Compete à Polícia Nacional, entre outras missões:",["Emitir passaportes","Assegurar a ordem e tranquilidade públicas e prevenir a criminalidade","Gerir as prisões","Emitir vistos"],1],
+  ["A emissão do passaporte nacional compete ao:",["SIC","SME","Serviço Penitenciário","SPCB"],1],
+  ["Compete ao SIC:",["Controlar fronteiras","Investigar crimes, criminalidade organizada e económico-financeira","Gerir os bombeiros","Emitir cartas de condução"],1],
+  ["O Serviço Penitenciário executa:",["Medidas privativas da liberdade e reinserção social","Patrulhas de fronteira","Investigações de homicídio","Combate a incêndios"],0],
+  ["O combate a incêndios compete ao:",["SIC","SME","SPCB","Serviço Penitenciário"],2],
+  ["A reinserção social dos reclusos é missão do:",["SIC","SME","Serviço Penitenciário","SPCB"],2],
+  ["A investigação do crime de corrupção compete ao:",["PNA (trânsito)","SIC","SME","SPCB"],1],
+  ["A emissão de vistos e o controlo de estrangeiros competem ao:",["SIC","SME","Serviço Penitenciário","SPCB"],1],
+  ["«Pela Pátria, Sempre!» é:",["Um slogan de campanha","O lema e compromisso de honra dos efectivos do MININT","O nome de uma lei","O lema nacional de Angola"],1],
+  ["Qual NÃO é um Serviço Executivo Directo do MININT?",["Polícia Nacional","Serviço de Investigação Criminal","Forças Armadas Angolanas","Serviço Penitenciário"],2,"As FAA estão sob o Ministério da Defesa Nacional."],
+  ["Quantos Serviços Executivos Directos tutela o MININT?",["3","4","5","7"],2],
+  ["Quem é o actual Ministro do Interior?",["Ângelo de Barros Veiga Tavares","Eugénio César Laborinho","Manuel Gomes da Conceição Homem","Sebastião Martins"],2],
+  ["Qual NÃO é um princípio de actividade do MININT?",["Probidade administrativa","Reserva e discrição","Lealdade às instituições","Lucratividade e privatização"],3],
+ ],
+ [ // Intermédio
+  ["Quais são os cinco Serviços Executivos Directos do MININT?",["FAA, PNA, SIC, SME e SP","PNA, SIC, SME, Serviço Penitenciário e SPCB","PNA, SIC, SME, SINSE e Guarda Fronteiras","Tribunal, PNA, SIC, SP e SPCB"],1],
+  ["A Polícia Nacional de Angola é dirigida por um:",["Director Geral","Comandante Geral","Inspector Geral","Secretário de Estado"],1],
+  ["O SIC é dirigido por um:",["Director Geral","Comandante Geral","Chefe de Estado-Maior","Governador"],0],
+  ["O SME é dirigido por um:",["Comandante","Director Geral","Comissário Provincial","Administrador"],1],
+  ["O Serviço Penitenciário é dirigido por um:",["Juiz de Direito","Director Geral","Comandante","Procurador"],1],
+  ["Segundo o Estatuto Orgânico, o SPCB é dirigido por um:",["Director Geral","Comandante Geral","Comandante","Inspector Geral"],2],
+  ["O Comandante Geral da Polícia Nacional é nomeado:",["Pelo Ministro do Interior","Pelo Presidente da República","Pela Assembleia Nacional","Por concurso público"],1],
+  ["Quem nomeia os titulares máximos dos 5 Serviços Executivos do MININT?",["O Ministro do Interior","O Presidente da República","O Comandante Geral da PNA","O Presidente da Assembleia Nacional"],1],
+  ["A Polícia de Guarda Fronteira integra:",["O SIC","O SME","A Polícia Nacional","O SPCB"],2],
+  ["A protecção e fiscalização das fronteiras é missão partilhada:",["Apenas do SME","Da Polícia Nacional (Guarda Fronteira) e do SME","Apenas das FAA","Do SPCB"],1],
+  ["As Delegações Provinciais do MININT estão sujeitas a:",["Subordinação única ao Governo Provincial","Dupla subordinação (MININT e Governo Provincial)","Autonomia total","Subordinação apenas ao PR"],1],
+  ["Os Serviços Executivos Centrais do MININT possuem:",["Nenhuma autonomia","Autonomia administrativa e de gestão orçamental","Autonomia legislativa","Autonomia judicial"],1],
+  ["Segundo o material de estudo, o MININT foi criado a:",["11/11/1975","4/4/2002","22/06/1979","7/02/2018"],2],
+  ["Em 2026, o MININT completou:",["40 anos","45 anos","47 anos","50 anos"],2],
+  ["Manuel Homem foi nomeado Ministro do Interior em:",["2017","2020","Outubro de 2024","2026"],2],
+ ],
+ [ // Avançado
+  ["O diploma que aprova o Estatuto Orgânico do MININT é o:",["Lei n.º 14/24","Decreto Presidencial n.º 32/18","Lei n.º 23/10","Resolução n.º 27/94"],1],
+  ["O Decreto Presidencial n.º 32/18 é de:",["7 de Fevereiro de 2018","11 de Novembro de 1975","4 de Abril de 2002","22 de Junho de 1979"],0],
+  ["São Órgãos de Apoio Consultivo do MININT:",["Inspeção Geral e Gabinete Jurídico","Conselho Consultivo e Conselho Superior de Quadros","Polícia Nacional e SIC","Delegações Provinciais"],1],
+  ["A Inspeção Geral do MININT é um:",["Serviço Executivo Directo","Serviço de Apoio Técnico","Órgão de Apoio Consultivo","Serviço Superintendido"],1],
+  ["Compete à Inspeção Geral do MININT:",["Emitir passaportes","Auditoria, sindicância, inquérito, inspecção e fiscalização dos serviços","Comandar a PNA","Gerir os bombeiros"],1],
+  ["A Caixa de Protecção Social do MININT é um:",["Serviço Executivo Directo","Serviço Superintendido","Órgão de Apoio Consultivo","Serviço de Apoio Técnico"],1],
+  ["O Gabinete Jurídico do MININT é um:",["Serviço Executivo","Serviço de Apoio Técnico","Serviço Superintendido","Serviço Local"],1],
+  ["O Gabinete de Comunicação Institucional e Imprensa (GCII) é responsável por:",["Investigar crimes","A política comunicacional e divulgação institucional do MININT","Gerir prisões","Controlar fronteiras"],1],
+  ["A DCCISP coordena:",["As escolas de polícia","Os Centros Integrados de Segurança Pública","Os hospitais","As alfândegas"],1],
+  ["Os Centros Integrados de Segurança Pública (CISP) articulam:",["Hospitais e escolas","Polícia, protecção civil, emergências e segurança rodoviária","Empresas privadas","Tribunais"],1],
+  ["Com eficácia externa, o Ministro do Interior emite:",["Leis","Decretos Executivos e Despachos","Acórdãos","Resoluções"],1],
+  ["Em matéria interna, o Ministro do Interior emite:",["Decretos Presidenciais","Ordens de Serviço, Circulares e Directivas","Leis ordinárias","Sentenças"],1],
+  ["Os Órgãos Centrais de Direcção Superior do MININT são:",["Apenas o Ministro","O Ministro e os Secretários de Estado","Os Governadores Provinciais","Os Comandantes Provinciais"],1],
+  ["O princípio da «reserva e discrição» obriga o efectivo do MININT a:",["Divulgar operações nas redes sociais","Manter sigilo sobre assuntos de serviço e operações","Criticar publicamente as chefias","Ignorar ordens"],1],
+  ["Qual destes diplomas aprovou a nova divisão político-administrativa (e NÃO o Estatuto do MININT)?",["Decreto Presidencial n.º 32/18","Resolução n.º 27/94","Lei n.º 14/24","Lei n.º 23/92"],2],
+ ]
+]},
+
+/* ---------------------------------------------------------------- V */
+{id:"patr", icon:"🇦🇴", nome:"Patriotismo e Civismo", lv:[
+ [ // Básico
+  ["Como se define Patriotismo?",["Ódio a tudo o que é estrangeiro","Sentimento de amor, devoção e respeito pela Pátria, pelos seus símbolos e pelo seu povo","Obrigação de pagar multas","Filiação obrigatória num partido"],1],
+  ["O que é o Civismo?",["Conjunto de atitudes de respeito pelas leis, instituições e bem comum","Desporto escolar","Recusa em votar","Nacionalismo agressivo"],0],
+  ["Durante a execução do Hino Nacional, o cidadão deve:",["Continuar a conversar","Fazer barulho para mostrar apoio","Manter-se de pé, em silêncio e em atitude de respeito","Virar as costas à Bandeira"],2],
+  ["Destruir candeeiros, paragens e cabines públicas viola o dever de:",["Pagar impostos","Preservar e respeitar o património público","Sigilo","Obediência"],1],
+  ["Qual destas acções é um exemplo de civismo?",["Furar a fila","Deitar lixo na via pública","Respeitar as regras de trânsito e ceder o lugar a idosos e grávidas","Subornar um agente"],2],
+  ["Votar nas eleições é:",["Apenas um direito sem responsabilidade","Um direito e um dever cívico","Obrigação só dos funcionários públicos","Proibido aos jovens"],1],
+  ["A corrupção é uma atitude:",["Inteligente","Anti-cívica e anti-patriótica","Um princípio administrativo","Boa para a economia"],1],
+  ["A Bandeira Nacional deve ser:",["Usada como pano de limpeza","Tratada com respeito e dignidade","Escondida","Vendida"],1],
+  ["Pagar impostos é:",["Caridade","Um dever cívico que financia os serviços públicos","Facultativo","Só para empresas"],1],
+  ["A memória dos heróis nacionais deve ser:",["Esquecida","Honrada e preservada","Contestada","Ignorada"],1],
+  ["O respeito pelos mais velhos em Angola é:",["Uma tradição ultrapassada","Um valor cultural e cívico fundamental","Proibido","Apenas familiar"],1],
+  ["A preservação do ambiente é:",["Tarefa só do Estado","Dever de todos os cidadãos","Irrelevante","Só para turistas"],1],
+  ["A solidariedade social é:",["Fraqueza","Um valor cívico e patriótico","Ilegal","Apenas religiosa"],1],
+  ["Respeitar as regras de trânsito demonstra sobretudo:",["Medo da multa","Respeito pela própria vida e pela dos outros","Submissão","Falta de personalidade"],1],
+  ["Qual destas atitudes é patriótica?",["Evadir impostos","Destruir património","Ignorar as eleições","Subornar funcionários"],4,"Nenhuma das opções é patriótica — todas prejudicam o país."],
+ ],
+ [ // Intermédio
+  ["A Tolerância é essencial em Angola porque:",["Permite fazer tudo sem consequências","Garante a convivência pacífica entre etnias, religiões e opiniões","Impede o desenvolvimento","Substitui as leis"],1],
+  ["Qual a relação entre Patriotismo e Serviço Público?",["Não há relação","O patriota deve evitar o Estado","O funcionário patriota serve com dedicação e honestidade, pondo a Pátria acima dos interesses pessoais","Só se aplica às FAA"],2],
+  ["O civismo distingue-se do patriotismo por ser:",["O mesmo conceito","A prática quotidiana dos deveres cívicos e do respeito pelas instituições","Um sentimento religioso","Uma obrigação militar"],1],
+  ["A defesa da Pátria é:",["Exclusiva dos bombeiros","Um dever constitucional de todos os cidadãos","Apenas voluntária","Irrelevante em tempo de paz"],1],
+  ["A preservação da paz alcançada em 2002 é:",["Responsabilidade só do Governo","Um dever de todos os angolanos","Irrelevante hoje","Exclusiva dos militares"],1],
+  ["A unidade nacional depende de:",["Uma só etnia","Respeito pela diversidade e pela paz","Uma só língua","Uma só religião"],1],
+  ["Denunciar actos de corrupção é:",["Um crime","Um acto cívico e patriótico","Proibido","Irrelevante"],1],
+  ["A lealdade às instituições deve ser:",["Cega","Consciente e dentro da lei","Proibida","Facultativa"],1],
+  ["A valorização dos símbolos nacionais serve para:",["Decorar edifícios","Reforçar a identidade, a unidade e a soberania","Cumprir burocracia","Agradar turistas"],1],
+  ["A participação cívica inclui:",["Só votar","Votar, debater, cumprir a lei e participar na vida da comunidade","Apenas reclamar","Apenas obedecer"],1],
+  ["O voluntariado é uma expressão de:",["Obrigação legal","Solidariedade e compromisso com o bem comum","Desemprego","Falta do que fazer"],1],
+  ["A consciência cívica desenvolve-se através:",["Da ignorância","Da educação, do exemplo e da prática dos valores","Da repressão","Do isolamento"],1],
+  ["O verdadeiro patriotismo exclui:",["O amor à terra","O ódio, a discriminação e a traição aos interesses nacionais","O respeito pelos símbolos","O cumprimento da lei"],1],
+  ["O patriotismo deve ser:",["Agressivo","Consciente, activo e construtivo","Passivo","Egoísta"],1],
+  ["O Estatuto do MININT exige dos seus efectivos:",["Indiferença","Lealdade às instituições e aos superiores interesses do Estado","Prioridade ao interesse privado","Neutralidade perante a Pátria"],1],
+ ],
+ [ // Avançado — situações práticas
+  ["Um agente vê um colega a aceitar dinheiro de um automobilista para não o multar. O correcto é:",["Fingir que não viu","Pedir parte do dinheiro","Reportar o facto pelos canais hierárquicos competentes","Publicar um vídeo nas redes sociais"],2],
+  ["Um familiar pede-lhe que «acelere» o passaporte dele, passando à frente dos outros. Deve:",["Aceitar, porque é família","Recusar e orientá-lo para o procedimento normal (imparcialidade)","Pedir uma gratificação","Tratar só depois do horário"],1],
+  ["Um agente fotografa uma operação policial em curso e publica-a nas redes sociais. Violou sobretudo o princípio de:",["Assiduidade","Reserva e discrição","Eficiência","Economicidade"],1],
+  ["Durante o serviço, um cidadão insulta o agente. A conduta correcta é:",["Responder com insultos","Agredir o cidadão","Manter a calma e o profissionalismo, actuando dentro da lei","Abandonar o posto"],2],
+  ["Um agente encontra uma carteira com dinheiro na via pública. Deve:",["Ficar com o dinheiro","Entregá-la nos serviços competentes para ser devolvida ao dono","Deitá-la fora","Dividir com os colegas"],1],
+  ["Um cidadão estrangeiro pede ajuda a um agente. Deve ser tratado:",["Com desconfiança","Com cortesia e respeito pelos seus direitos","Com indiferença","Só se falar português"],1],
+  ["Participar fardado numa manifestação partidária é, para um efectivo do MININT:",["Recomendado","Incompatível com o dever de isenção e apartidarismo","Obrigatório","Indiferente"],1],
+  ["Durante o hastear da Bandeira, um agente fardado deve:",["Continuar a andar","Assumir a posição de sentido e prestar a continência","Usar o telemóvel","Sentar-se"],1],
+  ["O juramento de quem ingressa numa força de segurança implica:",["Prometer tudo sem cumprir","Servir a Pátria com integridade e respeito pela Constituição","Ignorar as leis","Servir apenas um partido"],1],
+  ["A disciplina numa força de segurança é:",["Opcional","Um dever funcional e uma garantia de eficácia","Ilegal","Apenas para oficiais"],1],
+  ["O que melhor demonstra a motivação patriótica de um candidato ao MININT?",["Procurar apenas estabilidade salarial","Assumir o compromisso de proteger os cidadãos com disciplina e dedicação","Ignorar a formação","Querer usar a farda para obter vantagens"],1],
+  ["Patriotismo e respeito por outros povos são:",["Incompatíveis","Compatíveis: amar a Pátria não implica odiar os outros","O mesmo que xenofobia","Proibidos"],1],
+  ["Proteger os recursos naturais é patriótico porque:",["Agrada aos turistas","Garante o bem-estar das gerações futuras","É só tarefa do Estado","Aumenta os impostos"],1],
+  ["A história de Angola deve ser:",["Esquecida","Estudada, honrada e transmitida às novas gerações","Apagada","Ignorada"],1],
+  ["Um efectivo do MININT, de folga, vê um acidente grave na estrada. A atitude mais adequada é:",["Seguir caminho porque está de folga","Prestar o auxílio possível e alertar os serviços de emergência","Filmar para as redes sociais","Esperar que outro ajude"],1],
+ ]
+]},
+
+/* ---------------------------------------------------------------- VI */
+{id:"psi", icon:"🧩", nome:"Psicotécnico", lv:[
+ [ // Básico
+  ["Qual o próximo número: 2, 4, 8, 16, 32, ?",["48","56","128","60"],4,"Cada termo duplica: 32 × 2 = 64."],
+  ["Qual o próximo número: 1, 4, 9, 16, 25, ?",["30","35","36","49"],2,"São quadrados perfeitos: 6² = 36."],
+  ["Qual o próximo número: 3, 6, 12, 24, 48, ?",["60","72","96","108"],2,"Cada termo duplica: 48 × 2 = 96."],
+  ["Qual o próximo número: 5, 10, 15, 20, ?",["22","25","30","35"],1],
+  ["Se hoje é segunda-feira, daqui a 7 dias será:",["Domingo","Segunda-feira","Terça-feira","Sábado"],1],
+  ["Qual a palavra que NÃO pertence ao grupo?",["Cão","Gato","Leão","Mesa"],3,"Mesa não é um animal."],
+  ["Qual a palavra que NÃO pertence ao grupo?",["Luanda","Benguela","Tejo","Huambo"],2,"Tejo é um rio (em Portugal); as outras são cidades angolanas."],
+  ["MÉDICO está para HOSPITAL assim como PROFESSOR está para:",["Livro","Aluno","Escola","Criança"],2],
+  ["Qual é o antónimo de PROBIDADE?",["Honestidade","Ética","Desonestidade","Legalidade"],2],
+  ["Qual é o sinónimo de ASSÍDUO?",["Ausente","Frequente, regular","Preguiçoso","Atrasado"],1],
+  ["Um agente percorre 60 km numa hora. Quantos km percorre em 45 minutos?",["40 km","45 km","50 km","55 km"],1],
+  ["Numa esquadra com 200 agentes, 30% são mulheres. Quantos homens há?",["60","120","140","170"],2,"30% de 200 = 60 mulheres; 200 − 60 = 140 homens."],
+  ["Todos os polícias são agentes do Estado. O João é polícia. Logo:",["O João não é agente do Estado","O João é agente do Estado","Todos os agentes do Estado são polícias","O João é ministro"],1],
+  ["Sequência de quadrados com 1, 3 e 5 pontos. Quantos pontos terá o quarto?",["6","8","7","9"],2,"Somam-se 2 pontos de cada vez."],
+  ["Uma seta aponta para Cima (12h), depois Direita (3h), depois Baixo (6h). Para onde aponta a quarta?",["Cima","Direita","Esquerda (9h)","Baixo"],2,"Roda 90° no sentido dos ponteiros do relógio."],
+ ],
+ [ // Intermédio
+  ["Qual o próximo número: 2, 5, 10, 17, 26, ?",["32","35","37","42"],2,"As diferenças são 3, 5, 7, 9, 11 → 26 + 11 = 37."],
+  ["Qual o próximo número: 2, 3, 5, 8, 13, ?",["18","20","21","26"],2,"Cada termo é a soma dos dois anteriores: 8 + 13 = 21."],
+  ["Complete a sequência de letras: A, C, F, J, O, ?",["R","S","U","V"],2,"Saltos de +2, +3, +4, +5, +6 → O + 6 = U."],
+  ["CARRO está para VOLANTE assim como AVIÃO está para:",["Asa","Motor","Manche","Pista"],2],
+  ["«Todos os agentes do SME usam farda. O João usa farda.» Conclusão:",["O João é, obrigatoriamente, do SME","O João não é do SME","Não se pode concluir com certeza se o João é do SME","Todos os que usam farda são do SME"],2,"Outras pessoas também podem usar farda."],
+  ["«Nenhum corrupto é honesto. Alguns políticos são corruptos.» Logo:",["Todos os políticos são desonestos","Alguns políticos não são honestos","Nenhum político é honesto","Todos os honestos são políticos"],1],
+  ["«Se chove, a rua fica molhada.» A rua NÃO está molhada. Logo:",["Está a chover muito","Não está a chover","A rua foi lavada","Está a nevar"],1],
+  ["4 agentes revistam uma zona em 12 minutos. Quanto tempo levam 8 agentes, ao mesmo ritmo?",["24 min","12 min","6 min","3 min"],2,"O dobro dos agentes leva metade do tempo."],
+  ["Uma viatura percorre 150 km com 10 litros. Quantos litros gasta em 225 km?",["12 litros","13 litros","14 litros","15 litros"],3,"15 km por litro → 225 ÷ 15 = 15 litros."],
+  ["3 patrulhas fazem 12 rondas em 4 horas. Quantas rondas faz 1 patrulha em 4 horas?",["2","3","4","6"],2],
+  ["O Comandante tem 40 anos e o filho 10. Daqui a quantos anos a idade do pai será o dobro da do filho?",["20","15","10","30"],0,"40 + x = 2(10 + x) → x = 20."],
+  ["Uma folha quadrada é dobrada ao meio e novamente ao meio (4 camadas). Faz-se um furo numa zona que não toca nas dobras. Quantos furos ao abrir?",["4","2","1","8"],0,"O furo atravessa as 4 camadas."],
+  ["Se ontem foi sexta-feira, depois de amanhã será:",["Domingo","Segunda-feira","Sábado","Terça-feira"],1,"Hoje é sábado; depois de amanhã é segunda-feira."],
+  ["Uma viatura sai às 08h45 e chega às 11h20. Quanto tempo durou a viagem?",["2h25","2h35","2h45","3h35"],1],
+  ["Um artigo custa 5 000 Kz e tem 20% de desconto. Qual o preço final?",["4 500 Kz","4 000 Kz","3 000 Kz","4 800 Kz"],1],
+  ["Qual o ângulo formado pelos ponteiros de um relógio às 3h00?",["45°","60°","90°","180°"],2],
+ ],
+ [ // Avançado
+  ["O código de um cofre tem 3 algarismos ímpares consecutivos. Qual a soma MÁXIMA possível?",["21","24","27","30"],0,"Os maiores ímpares consecutivos são 5, 7 e 9 → 21."],
+  ["Qual o próximo número: 3, 5, 9, 17, 33, ?",["49","57","65","66"],2,"Cada termo = anterior × 2 − 1 → 33 × 2 − 1 = 65."],
+  ["Qual o próximo número: 1, 1, 2, 6, 24, ?",["48","96","120","144"],2,"Multiplica-se por 1, 2, 3, 4, 5 → 24 × 5 = 120."],
+  ["Qual o próximo número: 2, 6, 12, 20, 30, ?",["40","42","44","36"],1,"n × (n+1): 6 × 7 = 42."],
+  ["Complete: Z, X, V, T, ?",["S","R","Q","P"],1,"Recua-se 2 letras de cada vez."],
+  ["Complete: B, E, H, K, ?",["M","N","O","L"],1,"Avança-se 3 letras de cada vez."],
+  ["Se ANGOLA se codifica como BOHPMB, como se codifica LUANDA?",["MVBOEB","MVBNEB","KTZMCZ","MUBOEB"],0,"Cada letra avança uma posição no alfabeto."],
+  ["«Todos os recrutas fizeram o teste. O Pedro não fez o teste.» Logo:",["O Pedro é recruta","O Pedro não é recruta","O Pedro faltou por doença","Nada se pode concluir"],1],
+  ["«Alguns A são B. Todos os B são C.» Logo:",["Todos os A são C","Alguns A são C","Nenhum A é C","Todos os C são A"],1],
+  ["5 agentes cumprimentam-se todos uns aos outros uma única vez. Quantos apertos de mão há?",["5","10","20","25"],1,"5 × 4 ÷ 2 = 10."],
+  ["O agente A faz um relatório em 6 horas e o agente B em 3 horas. Juntos, quanto tempo levam?",["1h30","2h","4h30","3h"],1,"1/6 + 1/3 = 1/2 do trabalho por hora → 2 horas."],
+  ["As notas de um candidato são 12, 14, 16 e x. A média é 15. Qual é x?",["15","17","18","20"],2,"Soma necessária: 15 × 4 = 60 → x = 60 − 42 = 18."],
+  ["Numa fila: a Ana está à frente do Bruno; o Carlos atrás do Bruno; a Diana à frente da Ana. Quem é o último?",["Ana","Bruno","Carlos","Diana"],2,"Ordem: Diana, Ana, Bruno, Carlos."],
+  ["Um preço sobe 10% e depois desce 10%. Em relação ao preço inicial, fica:",["Igual","1% mais barato","1% mais caro","10% mais barato"],1,"1,10 × 0,90 = 0,99."],
+  ["Um cubo de 3×3×3 é pintado por fora e cortado em 27 cubinhos. Quantos têm exactamente 2 faces pintadas?",["8","6","12","24"],2,"Um por cada aresta do cubo: 12 arestas."],
+  ["Linhas: (3, 5, 8), (4, 6, 10), (7, 2, ?). Qual o número em falta?",["5","9","14","10"],1,"Em cada linha, o terceiro = soma dos dois primeiros."],
+  ["Qual o próximo número: 1, 2, 4, 7, 11, ?",["14","15","16","17"],2,"As diferenças aumentam 1 de cada vez: +1, +2, +3, +4, +5."],
+ ]
+]}
+];
+
+/* =====================================================================
+   ESTADO E UTILITÁRIOS
+   ===================================================================== */
+const LV = ["Básico","Intermédio","Avançado"];
+const NONE = "Nenhuma das anteriores";
+const PASS = 70;
+const LETTERS = ["A","B","C","D","E"];
+const KEY = "simuladoMININT_v1";
+const $ = id => document.getElementById(id);
+
+let P;
+try { P = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ P = {}; }
+P.best = P.best || {};
+P.cfg = Object.assign({time:60, fb:true, free:false}, P.cfg || {});
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
+
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function bestOf(mi,l){ return P.best[MODS[mi].id+"-"+l]; }
+function isUnlocked(mi,l){ if(P.cfg.free||l===0) return true; const b=bestOf(mi,l-1); return b!=null && b>=PASS; }
+function show(id){ ["home","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+
+/* =====================================================================
+   ECRÃ INICIAL
+   ===================================================================== */
+function renderHome(){
+  $("cfgTime").value = String(P.cfg.time);
+  $("cfgFb").checked = P.cfg.fb;
+  $("cfgFree").checked = P.cfg.free;
+  const g = $("modGrid"); g.innerHTML = "";
+  MODS.forEach((m,mi)=>{
+    const total = m.lv.reduce((s,l)=>s+l.length,0);
+    const done = [0,1,2].filter(l=>{const b=bestOf(mi,l);return b!=null&&b>=PASS;}).length;
+    const d = document.createElement("div"); d.className="mod";
+    let h = `<h3>${m.icon} ${esc(m.nome)}</h3><div class="count"><span class="dots">${[0,1,2].map(l=>`<i class="${l<done?'on':''}"></i>`).join("")}</span>${total} perguntas · ${done}/3 níveis aprovados</div>`;
+    LV.forEach((name,l)=>{
+      const un = isUnlocked(mi,l), b = bestOf(mi,l);
+      let tag = !un ? `🔒 precisa de ${PASS}% no nível ${l}` : b==null ? "Novo" : `Melhor: ${b}%`;
+      let cls = !un ? "" : b==null ? "" : (b>=PASS?"ok":"no");
+      h += `<button class="lvl" ${un?"":"disabled"} onclick="startLevel(${mi},${l})"><span><b class="lv${l}">Nível ${l+1}</b> · ${name} <span class="muted">(${m.lv[l].length})</span></span><span class="tag ${cls}">${tag}</span></button>`;
+    });
+    const allUn = isUnlocked(mi,2);
+    h += `<button class="btn ghost sm block" ${allUn?"":"disabled"} onclick="startModule(${mi})" title="${allUn?"":"Desbloqueie os 3 níveis primeiro"}">📘 Módulo completo (Básico → Avançado)</button>`;
+    d.innerHTML = h; g.appendChild(d);
+  });
+}
+$("cfgTime").onchange = e => { P.cfg.time = +e.target.value; save(); };
+$("cfgFb").onchange = e => { P.cfg.fb = e.target.checked; save(); };
+$("cfgFree").onchange = e => { P.cfg.free = e.target.checked; save(); renderHome(); };
+function resetProgress(){ if(confirm("Apagar todo o progresso guardado?")){ P.best={}; save(); renderHome(); } }
+
+/* =====================================================================
+   CONSTRUÇÃO DAS SESSÕES
+   ===================================================================== */
+function mkQ(raw,mi,l){
+  const [t,o,a,e] = raw;
+  const idx = shuffle([0,1,2,3]);
+  const opts = idx.map(i=>o[i]); opts.push(NONE);
+  return { t, opts, ans: a===4 ? 4 : idx.indexOf(a), e, mi, l };
+}
+function startLevel(mi,l){
+  const qs = shuffle(MODS[mi].lv[l]).map(r=>mkQ(r,mi,l));
+  run(qs,{type:"level",mi,l,title:`${MODS[mi].icon} ${MODS[mi].nome} — Nível ${l+1}: ${LV[l]}`});
+}
+function startModule(mi){
+  let qs=[]; [0,1,2].forEach(l=>qs.push(...shuffle(MODS[mi].lv[l]).map(r=>mkQ(r,mi,l))));
+  run(qs,{type:"module",mi,title:`${MODS[mi].icon} ${MODS[mi].nome} — Módulo completo`});
+}
+function startFull(){
+  const n = +$("fullN").value; let qs=[];
+  [0,1,2].forEach(l=>{
+    let lvq=[];
+    MODS.forEach((m,mi)=>{ let p=shuffle(m.lv[l]); if(n>0)p=p.slice(0,n); lvq.push(...p.map(r=>mkQ(r,mi,l))); });
+    qs.push(...shuffle(lvq));
+  });
+  run(qs,{type:"full",title:"🏁 Prova Completa — todos os módulos"});
+}
+
+/* =====================================================================
+   QUIZ
+   ===================================================================== */
+let S = null;
+function run(qs,meta){ S={qs,meta,i:0,ans:new Array(qs.length).fill(null),locked:false,tid:null}; $("qTitle").textContent=meta.title; $("qTot").textContent=qs.length; show("quiz"); showQ(); }
+
+function showQ(){
+  clearInterval(S.tid); S.locked=false;
+  const q=S.qs[S.i];
+  $("qNum").textContent=S.i+1;
+  $("prog").style.width=(S.i/S.qs.length*100)+"%";
+  $("qLvl").textContent=`Nível ${q.l+1} · ${LV[q.l]}`; $("qLvl").className=`badge lv${q.l}`;
+  $("qMod").textContent=`${MODS[q.mi].icon} ${MODS[q.mi].nome}`;
+  $("qText").textContent=q.t;
+  $("explain").innerHTML="";
+  const box=$("opts"); box.innerHTML="";
+  q.opts.forEach((o,k)=>{
+    const b=document.createElement("button");
+    b.className="opt"+(k===4?" none":"");
+    b.innerHTML=`<b>${LETTERS[k]}.</b><span>${esc(o)}</span>`;
+    b.onclick=()=>pick(k);
+    box.appendChild(b);
+  });
+  $("nextBtn").disabled=true;
+  $("nextBtn").textContent = S.i===S.qs.length-1 ? "Terminar 🏁" : "Próxima ➡";
+  const qb=$("qBox"); qb.classList.remove("fade"); void qb.offsetWidth; qb.classList.add("fade");
+  // temporizador
+  const T=P.cfg.time, tm=$("timer"); tm.classList.remove("warn");
+  if(T>0){
+    let left=T; tm.style.display=""; tm.textContent=`⏱ ${left}s`;
+    S.tid=setInterval(()=>{
+      left--; tm.textContent=`⏱ ${left}s`;
+      if(left<=10) tm.classList.add("warn");
+      if(left<=0){ clearInterval(S.tid); onTimeout(); }
+    },1000);
+  } else { tm.style.display="none"; }
+}
+
+function pick(k){
+  if(S.locked) return;
+  S.ans[S.i]=k;
+  if(P.cfg.fb){ reveal(); return; }
+  [...$("opts").children].forEach((b,j)=>b.classList.toggle("sel",j===k));
+  $("nextBtn").disabled=false;
+}
+
+function reveal(){
+  S.locked=true; clearInterval(S.tid); $("timer").classList.remove("warn");
+  const q=S.qs[S.i], u=S.ans[S.i];
+  [...$("opts").children].forEach((b,j)=>{ b.disabled=true; if(j===q.ans)b.classList.add("right"); else if(j===u)b.classList.add("wrong"); });
+  const ok=u===q.ans;
+  const head = ok ? "✅ Correcto!" : (u===-1 ? "⏱ Tempo esgotado." : "❌ Errado.");
+  const body = (ok?"":` Resposta certa: <b>${LETTERS[q.ans]}. ${esc(q.opts[q.ans])}</b>.`) + (q.e?`<div style="margin-top:4px">💡 ${esc(q.e)}</div>`:"");
+  $("explain").innerHTML=`<div class="explain ${ok?"ok":"bad"}"><b>${head}</b>${body}</div>`;
+  $("nextBtn").disabled=false; $("nextBtn").focus();
+}
+
+function onTimeout(){
+  if(S.ans[S.i]===null) S.ans[S.i]=-1;
+  if(P.cfg.fb) reveal(); else nextQ();
+}
+
+function nextQ(){
+  clearInterval(S.tid);
+  if(S.ans[S.i]===null) S.ans[S.i]=-1;
+  S.i++;
+  if(S.i<S.qs.length) showQ(); else finish();
+}
+
+function quitQuiz(){
+  if(!confirm("Sair do teste? O progresso desta tentativa será perdido.")) return;
+  clearInterval(S.tid); S=null; renderHome(); show("home");
+}
+
+document.addEventListener("keydown",e=>{
+  if(!S || $("quiz").classList.contains("hidden")) return;
+  const k=e.key.toUpperCase();
+  let idx = LETTERS.indexOf(k); if(idx<0 && /^[1-5]$/.test(k)) idx=+k-1;
+  if(idx>=0 && !S.locked){ pick(idx); e.preventDefault(); }
+  else if(e.key==="Enter" && !$("nextBtn").disabled){ nextQ(); e.preventDefault(); }
+});
+
+/* =====================================================================
+   RESULTADO
+   ===================================================================== */
+function finish(){
+  clearInterval(S.tid);
+  const qs=S.qs, n=qs.length;
+  const ok=qs.filter((q,i)=>S.ans[i]===q.ans).length;
+  const pct=Math.round(ok/n*100);
+  $("rTitle").textContent=S.meta.title;
+  $("rOk").textContent=ok; $("rBad").textContent=n-ok; $("rPct").textContent=pct+"%";
+  $("rMsg").innerHTML = pct>=80 ? '<span style="color:#7ee2ad">🏆 Excelente! Aprovado com distinção.</span>'
+    : pct>=PASS ? '<span style="color:#7ee2ad">✅ Aprovado! Continue assim.</span>'
+    : pct>=50 ? '<span style="color:#ffd27a">⚠️ Quase lá — reveja os erros e tente de novo.</span>'
+    : '<span style="color:#ff9fa2">❌ Insuficiente. Reveja a matéria deste nível.</span>';
+
+  // estatísticas por módulo e nível
+  const grp={};
+  qs.forEach((q,i)=>{ const k=q.mi+"-"+q.l; grp[k]=grp[k]||{mi:q.mi,l:q.l,ok:0,n:0}; grp[k].n++; if(S.ans[i]===q.ans)grp[k].ok++; });
+  const list=Object.values(grp).sort((a,b)=>a.mi-b.mi||a.l-b.l);
+  // guardar melhores resultados (sessões que cobrem níveis inteiros)
+  let unlockedNow=null;
+  if(S.meta.type==="level"||S.meta.type==="module"){
+    list.forEach(g=>{
+      if(g.n!==MODS[g.mi].lv[g.l].length) return;
+      const p=Math.round(g.ok/g.n*100), key=MODS[g.mi].id+"-"+g.l, prev=P.best[key];
+      if(g.l<2 && p>=PASS && (prev==null||prev<PASS) && !P.cfg.free) unlockedNow=`Nível ${g.l+2} (${LV[g.l+1]}) de ${MODS[g.mi].nome}`;
+      if(prev==null||p>prev) P.best[key]=p;
+    });
+    save();
+  }
+  if(unlockedNow) $("rMsg").innerHTML+=`<div style="margin-top:6px;color:var(--gold)">🔓 Desbloqueou: ${esc(unlockedNow)}</div>`;
+
+  $("rStats").innerHTML=list.map(g=>{const p=Math.round(g.ok/g.n*100);const col=p>=PASS?"var(--green)":p>=50?"var(--orange)":"var(--red)";
+    return `<div class="stat"><span>${MODS[g.mi].icon} ${esc(MODS[g.mi].nome)} · <span class="lv${g.l}">${LV[g.l]}</span> <span class="muted">(${g.ok}/${g.n})</span></span><div class="bar"><div style="width:${p}%;background:${col}"></div></div><b style="text-align:right">${p}%</b></div>`;}).join("");
+
+  // botões
+  const B=[];
+  if(S.meta.type==="level"){
+    const {mi,l}=S.meta;
+    if(l<2 && isUnlocked(mi,l+1)) B.push(`<button class="btn green" onclick="startLevel(${mi},${l+1})">➡ Nível ${l+2}: ${LV[l+1]}</button>`);
+    B.push(`<button class="btn gold" onclick="startLevel(${mi},${l})">🔁 Repetir nível</button>`);
+  } else if(S.meta.type==="module"){
+    B.push(`<button class="btn gold" onclick="startModule(${S.meta.mi})">🔁 Repetir módulo</button>`);
+  } else {
+    B.push(`<button class="btn gold" onclick="startFull()">🔁 Nova prova completa</button>`);
+  }
+  if(ok<n) B.push(`<button class="btn red" onclick="retryWrong()">🎯 Refazer só os erros (${n-ok})</button>`);
+  B.push(`<button class="btn ghost" onclick="renderHome();show('home')">🏠 Início</button>`);
+  $("rBtns").innerHTML=B.join("");
+
+  $("onlyWrong").checked=false;
+  renderReview();
+  show("result");
+}
+
+function renderReview(){
+  const only=$("onlyWrong").checked;
+  $("review").innerHTML=S.qs.map((q,i)=>{
+    const u=S.ans[i], ok=u===q.ans;
+    if(only&&ok) return "";
+    return `<div class="rev ${ok?"ok":"bad"}">
+      <div><b style="color:var(--gold)">${i+1}.</b> <b>${esc(q.t)}</b></div>
+      <div class="meta">${MODS[q.mi].icon} ${esc(MODS[q.mi].nome)} · <span class="lv${q.l}">${LV[q.l]}</span></div>
+      <div>A sua resposta: <b style="color:${ok?"#7ee2ad":"#ff9fa2"}">${u>=0?LETTERS[u]+". "+esc(q.opts[u]):"⏱ Tempo esgotado"}</b></div>
+      ${ok?"":`<div>Resposta certa: <b style="color:#7ee2ad">${LETTERS[q.ans]}. ${esc(q.opts[q.ans])}</b></div>`}
+      ${q.e?`<div class="muted" style="margin-top:4px">💡 ${esc(q.e)}</div>`:""}
+    </div>`;
+  }).join("") || '<p class="muted">Sem erros — parabéns! 🎉</p>';
+}
+
+function retryWrong(){
+  const wrong=S.qs.filter((q,i)=>S.ans[i]!==q.ans).map(q=>{
+    // re-baralhar as opções A–D mantendo «Nenhuma» no fim
+    const raw=[q.t,q.opts.slice(0,4),q.ans,q.e];
+    return mkQ(raw,q.mi,q.l);
+  });
+  run(shuffle(wrong).sort((a,b)=>a.l-b.l),{type:"retry",title:"🎯 Revisão dos erros"});
+}
+
+renderHome();
+</script>
+</body>
+</html>
