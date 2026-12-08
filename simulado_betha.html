@@ -143,9 +143,9 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
       <p class="muted" style="margin-top:0">As perguntas aparecem por ordem de dificuldade: primeiro todas as de nível Básico, depois Intermédio e por fim Avançado (baralhadas dentro de cada nível).</p>
       <div class="row">
         <select id="fullN" style="max-width:320px">
-          <option value="3">3 por nível de cada módulo (63 perguntas)</option>
-          <option value="5" selected>5 por nível de cada módulo (105 perguntas)</option>
-          <option value="10">10 por nível de cada módulo (210 perguntas)</option>
+          <option value="3">3 por nível de cada módulo (72 perguntas)</option>
+          <option value="5" selected>5 por nível de cada módulo (120 perguntas)</option>
+          <option value="10">10 por nível de cada módulo (240 perguntas)</option>
           <option value="0">Todas as perguntas do banco</option>
         </select>
         <button class="btn gold" onclick="startFull()">🚀 Iniciar Prova Completa</button>
@@ -510,7 +510,7 @@ const MODS = [
   ["☑ Segundo os portais oficiais (2026), quais destes cargos são ocupados por mulheres?",["Directora-Geral da Caixa de Protecção Social do MININT","Directora Provincial de Luanda do Serviço Penitenciário","Comandante Geral da Polícia Nacional","Director Geral do SIC"],[0,1],"CPS: Sandra Paiva. SP Luanda: Suzete Lopes Fragoso Aguiar."],
  ],
  [ // Avançado
-  ["Que diploma tornou a DNIC autónoma, com o nome de SIC?",["Decreto Presidencial n.º 32/18","Decreto Presidencial n.º 209/14, de 18 de Agosto","Lei n.º 12/78","Decreto-Lei n.º 43125"],1],
+  ["Que diploma tornou a DNIC autónoma, com o nome de SIC?",["Decreto Presidencial n.º 32/18","Decreto Presidencial n.º 209/14, de 18 de Agosto","Lei n.º 12/78","Decreto-Lei n.º 43125"],1,"Era o então Estatuto Orgânico do MININT, mais tarde revogado pelo DP n.º 32/18."],
   ["A Polícia Judiciária de Angola (PJA) foi criada pelo Decreto-Lei n.º 43125, de:",["27 de Julho de 1929","19 de Agosto de 1960","28 de Novembro de 1975","21 de Junho de 1986"],1],
   ["Em que ano surgiu o primeiro órgão de investigação criminal em Angola (Secção de Investigação Criminal)?",["1867","1929","1960","1981"],1,"Diploma Legislativo n.º 126, de 27 de Julho de 1929."],
   ["O dia 28 de Novembro é celebrado pela investigação criminal porque, em 1975:",["Foi criado o SIC","Tomaram posse os primeiros quadros nacionais da Polícia Judiciária","Angola aderiu à Interpol","Foi aprovado o Estatuto da Polícia Nacional"],1],
@@ -536,6 +536,50 @@ const MODS = [
   ["Entre 1977 e 2010 o serviço de migração funcionou num edifício que pertenceu à:",["Ex-PIDE/DGS, na Rua 17 de Setembro","Polícia Judiciária, no Kinaxixi","DISA, na Maianga","Câmara Municipal de Luanda"],0,"Em 2010 a Direcção Geral mudou para a Rua Amílcar Cabral (beco do Alcobaça), na Maianga."],
   ["☑ Segundo o portal do SME, entre 1976 e 2019 o órgão foi dirigido por:",["14 directores","11 directores adjuntos","4 comissões de gestão","20 directoras"],[0,1,2],"E ainda 1 subdirector e director interino."],
   ["Domingos Ferreira de Andrade, 2.º Comandante Geral da Polícia Nacional, foi antes Director Nacional:",["Dos Serviços Prisionais","De Migração e Fronteiras","De Investigação Criminal","Dos Bombeiros"],0],
+ ]
+]},
+
+/* ---------------------------------------------------------------- VI-c */
+{id:"leg", icon:"⚖️", nome:"Legislação dos Órgãos do MININT", lv:[
+ [ // Básico
+  ["A Lei Penitenciária de Angola é a:",["Lei n.º 8/08, de 29 de Agosto","Lei n.º 13/19, de 23 de Maio","Lei n.º 28/03, de 7 de Novembro","Decreto-Lei n.º 5/08, de 29 de Setembro"],0],
+  ["O Código de Estrada foi aprovado pelo:",["Decreto-Lei n.º 5/08, de 29 de Setembro","Lei n.º 8/08, de 29 de Agosto","Decreto Presidencial n.º 152/19","Lei n.º 13/19"],0],
+  ["A Lei n.º 13/19, de 23 de Maio, regula:",["O regime jurídico dos cidadãos estrangeiros (entrada, saída, permanência e residência)","O Código de Estrada","O sistema penitenciário","A protecção civil"],0],
+  ["A Lei n.º 28/03, de 7 de Novembro, é a:",["Lei de Bases da Protecção Civil","Lei Penitenciária","Lei de Segurança Nacional","Lei sobre o Regime Jurídico dos Estrangeiros"],0],
+  ["O Decreto Presidencial n.º 152/19, de 15 de Maio, aprovou:",["O Estatuto Orgânico da Polícia Nacional","O Regulamento Orgânico do SME","O Estatuto Orgânico do MININT","A Lei Penitenciária"],0],
+  ["O Estatuto Orgânico do MININT em vigor foi aprovado pelo:",["Decreto Presidencial n.º 32/18, de 7 de Fevereiro","Decreto Presidencial n.º 209/14, de 18 de Agosto","Decreto Presidencial n.º 152/19, de 15 de Maio","Decreto Presidencial n.º 189/17, de 18 de Agosto"],0],
+  ["O Decreto Presidencial n.º 189/17, de 18 de Agosto, aprovou o Regulamento Orgânico do:",["SME","SIC","SPCB","Serviço Penitenciário"],0],
+  ["O Decreto Presidencial n.º 179/17, de 9 de Agosto, aprovou o Regulamento Orgânico do:",["SIC","SME","SPCB","Serviço Penitenciário"],0],
+  ["O Decreto Presidencial n.º 185/17, de 11 de Agosto, aprovou o Regulamento Orgânico do:",["Serviço de Protecção Civil e Bombeiros","SIC","SME","Polícia Nacional"],0],
+  ["O Decreto Presidencial n.º 184/17, de 11 de Agosto, aprovou o Regulamento Orgânico da:",["Direcção Geral do Serviço Penitenciário","Direcção Geral do SIC","Direcção Geral do SME","Caixa de Protecção Social"],0],
+  ["As Leis (ex.: Lei Penitenciária) são aprovadas pela:",["Assembleia Nacional","Presidência da República, por Decreto Presidencial","Ministro do Interior, por Decreto Executivo","Polícia Nacional"],0,"O Presidente da República aprova Decretos Presidenciais; os Ministros aprovam Decretos Executivos."],
+ ],
+ [ // Intermédio
+  ["O Decreto Presidencial n.º 32/18 (Estatuto do MININT) revogou o:",["Decreto Presidencial n.º 209/14, de 18 de Agosto (anterior Estatuto do MININT)","Lei n.º 8/08 (Lei Penitenciária)","Decreto-Lei n.º 5/08 (Código de Estrada)","Lei n.º 13/19 (Estrangeiros)"],0],
+  ["☑ Quais destes diplomas foram revogados pelo novo Estatuto Orgânico da Polícia Nacional (DP 152/19)?",["Decreto n.º 20/93, de 11 de Junho","Decreto n.º 10/95, de 28 de Abril","Lei n.º 13/19, de 23 de Maio","Decreto Presidencial n.º 189/17"],[0,1]],
+  ["A Lei n.º 13/19 (regime jurídico dos estrangeiros) revogou a:",["Lei n.º 2/07, de 31 de Agosto","Lei n.º 12/02, de 16 de Agosto","Lei n.º 28/03, de 7 de Novembro","Lei n.º 8/08, de 29 de Agosto"],0],
+  ["A Lei n.º 13/19 foi regulamentada pelo:",["Decreto Presidencial n.º 163/20, de 8 de Junho","Decreto Presidencial n.º 189/17","Decreto Presidencial n.º 32/18","Decreto Executivo n.º 362/25"],0],
+  ["Com a Lei n.º 13/19, o Visto Privilegiado foi substituído pelo:",["Visto de Investidor","Visto de Turismo","Visto de Trabalho","Visto Ordinário"],0,"A mesma lei suprimiu o Visto Ordinário."],
+  ["A Lei n.º 14/20, de 22 de Maio, alterou a Lei de Bases da Protecção Civil e mudou o seu nome para:",["Lei de Protecção Civil","Lei dos Bombeiros","Lei de Segurança Nacional","Lei de Emergência Nacional"],0],
+  ["A Lei de Segurança Nacional aprovada em 2002 é a:",["Lei n.º 12/02, de 16 de Agosto","Lei n.º 15/24, de 10 de Setembro","Lei n.º 8/08, de 29 de Agosto","Lei n.º 28/03, de 7 de Novembro"],0],
+  ["A Lei n.º 12/02 (Segurança Nacional) foi revogada pela:",["Lei n.º 15/24, de 10 de Setembro","Lei n.º 14/20, de 22 de Maio","Lei n.º 13/19, de 23 de Maio","Decreto Presidencial n.º 32/18"],0],
+  ["☑ Quais destes Decretos Presidenciais de 2017 aprovaram regulamentos orgânicos de órgãos do MININT?",["DP n.º 179/17 (SIC)","DP n.º 184/17 (Serviço Penitenciário)","DP n.º 185/17 (SPCB)","DP n.º 152/19 (Polícia Nacional)"],[0,1,2],"O DP 152/19 é de 2019 e aprovou um Estatuto Orgânico, não um Regulamento."],
+  ["Que serviço foi criado no SIC pelo Decreto Presidencial n.º 78/18?",["A Direcção de Combate aos Crimes de Corrupção","O Laboratório Central de Criminalística","A Direcção de Trânsito e Segurança Rodoviária","O Gabinete da Interpol"],0],
+  ["Segundo o Decreto Executivo n.º 362/25, o Comandante Provincial do SPCB é nomeado:",["Por despacho do Ministro do Interior, sob proposta do Comandante Nacional","Pelo Presidente da República","Pelo Governador Provincial","Pela Assembleia Nacional"],0],
+ ],
+ [ // Avançado
+  ["O Código de Estrada de 2008 (DL n.º 5/08) revogou o código anterior, que era de:",["1954","1975","1992","2004"],0],
+  ["A Lei n.º 13/19 (estrangeiros) entrou em vigor a:",["23 de Julho de 2019","23 de Maio de 2019","1 de Janeiro de 2020","8 de Junho de 2020"],0],
+  ["A classificação dos estabelecimentos penitenciários (1.ª e 2.ª classe) baseia-se no artigo 12.º, n.º 3, da:",["Lei n.º 8/08 (Lei Penitenciária)","Lei n.º 13/19","Decreto-Lei n.º 5/08","Lei n.º 28/03"],0],
+  ["O Centro Penitenciário para Jovens Maria Teresa (Icolo e Bengo) foi criado pelo Decreto Executivo n.º 8/22 como estabelecimento de:",["1.ª classe","2.ª classe","3.ª classe","Segurança máxima especial"],0],
+  ["O Estabelecimento Penitenciário do Cassasso (Cuanza Sul), criado pelo Decreto Executivo n.º 129/22, tem capacidade para:",["650 reclusos","100 reclusos","2 000 reclusos","5 000 reclusos"],0],
+  ["O Decreto Presidencial n.º 32/18 (Estatuto do MININT) foi assinado pelo Presidente:",["João Manuel Gonçalves Lourenço","José Eduardo dos Santos","António Agostinho Neto","Fernando da Piedade Dias dos Santos"],0],
+  ["O Decreto Presidencial n.º 184/17 (Serviço Penitenciário), de Julho/Agosto de 2017, foi assinado pelo Presidente:",["José Eduardo dos Santos","João Manuel Gonçalves Lourenço","António Agostinho Neto","Manuel Homem"],0,"João Lourenço só tomou posse em Setembro de 2017."],
+  ["Qual é a ordem cronológica dos Estatutos Orgânicos da Polícia Nacional?",["Decreto 20/93 → Decreto 10/95 → DP 152/19","DP 152/19 → Decreto 20/93 → Decreto 10/95","Decreto 10/95 → DP 152/19 → Decreto 20/93","Decreto 20/93 → DP 152/19 → Decreto 10/95"],0],
+  ["A Lei n.º 14/20 revogou, na Lei de Bases da Protecção Civil, os artigos:",["12.º e 26.º","1.º e 2.º","5.º e 10.º","30.º e 31.º"],0],
+  ["O Decreto Presidencial n.º 209/14, de 18 de Agosto, aprovou:",["O anterior Estatuto Orgânico do MININT, que autonomizou o SIC","O Regulamento Orgânico do SME","O Código de Estrada","A Lei Penitenciária"],0,"Foi revogado pelo Decreto Presidencial n.º 32/18."],
+  ["☑ Quais destes diplomas são Leis aprovadas pela Assembleia Nacional?",["Lei n.º 8/08 (Lei Penitenciária)","Lei n.º 13/19 (Regime Jurídico dos Estrangeiros)","Lei n.º 28/03 (Bases da Protecção Civil)","Decreto Presidencial n.º 152/19 (Estatuto da PN)"],[0,1,2]],
+  ["☑ Quais destes diplomas já foram revogados?",["Lei n.º 12/02 (Segurança Nacional)","Decreto Presidencial n.º 209/14 (anterior Estatuto do MININT)","Lei n.º 2/07 (anterior lei dos estrangeiros)","Lei n.º 13/19 (actual lei dos estrangeiros)"],[0,1,2]],
  ]
 ]},
 
