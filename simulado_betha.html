@@ -104,7 +104,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
       <div class="muted" style="font-size:14.5px">
         Cada módulo tem <b>3 níveis</b>: <span class="lv0">Básico</span> → <span class="lv1">Intermédio</span> → <span class="lv2">Avançado</span>.
         Para desbloquear o nível seguinte precisa de obter pelo menos <b>70%</b> no anterior (ou active o <b>Modo livre</b>).
-        Todas as perguntas incluem a opção <b>«Nenhuma das anteriores»</b> — e às vezes é ela a resposta certa. O progresso fica guardado neste navegador.
+        As perguntas de resposta única incluem a opção <b>«Nenhuma das anteriores»</b> — e às vezes é ela a resposta certa. As perguntas marcadas com <b>☑</b> são de <b>escolha múltipla</b>: seleccione todas as opções correctas e confirme. O progresso fica guardado neste navegador.
       </div>
     </div>
 
@@ -143,9 +143,9 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
       <p class="muted" style="margin-top:0">As perguntas aparecem por ordem de dificuldade: primeiro todas as de nível Básico, depois Intermédio e por fim Avançado (baralhadas dentro de cada nível).</p>
       <div class="row">
         <select id="fullN" style="max-width:320px">
-          <option value="3">3 por nível de cada módulo (54 perguntas)</option>
-          <option value="5" selected>5 por nível de cada módulo (90 perguntas)</option>
-          <option value="10">10 por nível de cada módulo (180 perguntas)</option>
+          <option value="3">3 por nível de cada módulo (63 perguntas)</option>
+          <option value="5" selected>5 por nível de cada módulo (105 perguntas)</option>
+          <option value="10">10 por nível de cada módulo (210 perguntas)</option>
           <option value="0">Todas as perguntas do banco</option>
         </select>
         <button class="btn gold" onclick="startFull()">🚀 Iniciar Prova Completa</button>
@@ -177,6 +177,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
     <div class="panel fade" id="qBox">
       <div class="muted" id="qMod"></div>
       <div class="qtext" id="qText"></div>
+      <div id="qHint" class="muted hidden" style="margin:-8px 0 12px;color:var(--gold)">☑ Escolha múltipla — seleccione <b>todas</b> as opções correctas e clique em «Confirmar».</div>
       <div id="opts"></div>
       <div id="explain"></div>
     </div>
@@ -224,6 +225,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
    BANCO DE PERGUNTAS
    Formato: ["pergunta", ["A","B","C","D"], índice_correcto, "explicação (opcional)"]
    índice 0–3 = uma das opções; 4 = «Nenhuma das anteriores»
+   Escolha múltipla: índice_correcto = lista, ex. [0,2] (sem «Nenhuma das anteriores»)
    ===================================================================== */
 const MODS = [
 /* ---------------------------------------------------------------- I */
@@ -456,6 +458,58 @@ const MODS = [
  ]
 ]},
 
+/* ---------------------------------------------------------------- VI-b */
+{id:"servh", icon:"🕰️", nome:"História dos Serviços do MININT", lv:[
+ [ // Básico
+  ["Em que data foi oficialmente instituído o Corpo de Polícia Popular de Angola (CPPA)?",["11 de Novembro de 1975","28 de Fevereiro de 1976","19 de Abril de 1976","4 de Abril de 2002"],1,"A 28/02/1976, numa cerimónia com o Presidente Agostinho Neto, 383 polícias prestaram juramento. É a data de aniversário da Polícia Nacional."],
+  ["Como se chamava a Polícia Nacional antes de adoptar o nome actual?",["Polícia de Segurança Pública de Angola","Corpo de Polícia Popular de Angola (CPPA)","Guarda Nacional Republicana","Polícia Judiciária de Angola"],1],
+  ["Em 2026, a Polícia Nacional de Angola celebrou:",["25 anos","40 anos","47 anos","50 anos"],3,"Criada como CPPA a 28/02/1976, completou 50 anos a 28/02/2026."],
+  ["Em que dia o SME comemora o seu aniversário?",["28 de Fevereiro","19 de Abril","30 de Novembro","28 de Novembro"],1,"O serviço de migração foi criado a 19 de Abril de 1976."],
+  ["Qual destas siglas foi um nome anterior do actual SME?",["DNIC","DEFA","DISA","CPPA"],1,"DEFA = Direcção de Emigração e Fronteiras de Angola."],
+  ["Antes de se chamar SIC, o órgão de investigação criminal chamava-se:",["DEFA","DNIC","CNB","PSPA"],1,"DNIC = Direcção Nacional de Investigação Criminal."],
+  ["O Dia do Bombeiro de Angola comemora-se a:",["28 de Fevereiro","19 de Abril","30 de Novembro","11 de Novembro"],2,"Recorda o incêndio na refinaria da Petrangol, a 30/11/1981, considerado o «baptismo de fogo» dos bombeiros angolanos."],
+  ["O Serviço de Protecção Civil e Bombeiros (SPCB) resultou, em 2010, da fusão de:",["SIC e SME","Serviço de Protecção Civil e Serviço de Bombeiros","Polícia Nacional e Serviço Penitenciário","DNIC e DEFA"],1],
+  ["☑ Quais destas siglas foram nomes anteriores do actual SME?",["SEF","DEFA","DNEFA","DNIC"],[0,1,2],"SEF (1976–77) → DEFA (1977–82) → DNEFA (1982–97) → DEFA (1997–99) → SME (desde 1999). A DNIC era a investigação criminal."],
+  ["☑ Quais destas personalidades já foram Comandantes Gerais da Polícia Nacional?",["Santana André Pitra «Petroff»","Ambrósio de Lemos Freire dos Santos","Arnaldo Manuel Carlos","Eugénio Pedro Alexandre"],[0,1,2],"Eugénio Pedro Alexandre dirigiu a DNIC e foi o primeiro Director Geral do SIC."],
+  ["Quem é o Comandante Geral da Polícia Nacional nas celebrações dos 50 anos (2026)?",["Arnaldo Manuel Carlos","Francisco Monteiro Ribas da Silva","Paulo Gaspar de Almeida","Ambrósio de Lemos"],1],
+  ["Em que ano o SME completa 50 anos de existência?",["2024","2025","2026","2027"],2,"Criado a 19/04/1976 → 50 anos a 19/04/2026."],
+  ["Em que ano a DNIC se tornou autónoma da Polícia Nacional, passando a chamar-se SIC?",["1993","2002","2010","2014"],3],
+ ],
+ [ // Intermédio
+  ["Quem assumiu, em Agosto de 1975, o comando único da polícia e é apontado como o primeiro Comandante Geral?",["Santana André Pitra «Petroff»","Ambrósio de Lemos","Paulo Gaspar de Almeida","Alfredo Eduardo Mingas «Panda»"],0],
+  ["Quantos polícias prestaram juramento na cerimónia de 28 de Fevereiro de 1976?",["83","183","383","1976"],2],
+  ["O CPPA passou a designar-se Polícia Nacional com o Estatuto Orgânico aprovado em:",["1976","1986","11 de Junho de 1993","2014"],2],
+  ["Quem foi o primeiro Director Geral do SIC?",["Eugénio Pedro Alexandre","António Paulo Bendje","Óscar Alexandre Silva Gomes","José Coimbra Baptista Júnior"],0,"Era Director Nacional da DNIC e tomou posse como primeiro Director Geral do SIC em 2015."],
+  ["Quem dirigiu a Polícia Judiciária (investigação criminal) logo após a Independência?",["Óscar Alexandre Silva Gomes","Bartolomeu Feliciano Ferreira Neto","Eduardo Fernandes Cerqueira","Eugénio Pedro Alexandre"],0,"É o n.º 1 na lista de dirigentes publicada pelo SIC."],
+  ["Segundo o portal do SIC, quantas pessoas diferentes dirigiram a investigação criminal desde a Independência (até Eugénio Pedro Alexandre, inclusive)?",["10","12","14","20"],2,"A lista tem 15 mandatos, mas Bartolomeu Feliciano Ferreira Neto dirigiu duas vezes: 14 pessoas diferentes."],
+  ["Qual destes dirigentes chefiou a investigação criminal em dois períodos diferentes?",["Bartolomeu Feliciano Ferreira Neto","Óscar Alexandre Silva Gomes","José Eduardo Sambo","Eduardo Fernandes Cerqueira"],0],
+  ["Entre 1976 e 2019, quantos directores dirigiram o serviço de migração (actual SME)?",["5","9","14","20"],2,"Além de 14 directores, houve 1 director interino, 11 directores adjuntos e 4 comissões de gestão."],
+  ["Qual é a ordem correcta dos nomes do serviço de migração?",["SEF → DEFA → DNEFA → DEFA → SME","DEFA → SEF → SME","DNEFA → SEF → DEFA → SME","SME → DEFA → SEF"],0],
+  ["Quem foi nomeado Director Geral do SME em Outubro de 2024?",["José Coimbra Baptista Júnior","João António da Costa Dias","José Paulino Cunha da Silva","Eugénio Pedro Alexandre"],0],
+  ["Quem foi nomeado Director Geral do SIC em Outubro de 2024?",["Eugénio Pedro Alexandre","Luciano Tânio Jorge Custódio Mateus da Silva","António Paulo Bendje","Francisco Monteiro Ribas da Silva"],1,"Substituiu o Comissário-Chefe António Paulo Bendje."],
+  ["☑ Quais destes nomes foram usados pelos bombeiros antes da criação do SPCB?",["Corpo de Salvação Pública","Corpo Nacional de Bombeiros","Serviço de Bombeiros de Angola","Direcção de Emigração e Fronteiras"],[0,1,2],"A Direcção de Emigração e Fronteiras (DEFA) foi um nome do actual SME."],
+  ["☑ Quais destes nomes foram usados pela investigação criminal antes do SIC?",["Polícia Judiciária de Angola (PJA)","Direcção Nacional de Investigação Criminal (DNIC)","Direcção Nacional de Emigração e Fronteiras (DNEFA)","Secção de Investigação Criminal"],[0,1,3]],
+  ["Em 2024, pela primeira vez, mulheres passaram a ocupar o cargo de:",["Comandante Geral da Polícia Nacional","Comandante Provincial dos Bombeiros (SPCB)","Ministra do Interior","Directora Geral do SIC"],1,"Foram empossadas as duas primeiras mulheres comandantes provinciais do SPCB."],
+ ],
+ [ // Avançado
+  ["Que diploma tornou a DNIC autónoma, com o nome de SIC?",["Decreto Presidencial n.º 32/18","Decreto Presidencial n.º 209/14, de 18 de Agosto","Lei n.º 12/78","Decreto-Lei n.º 43125"],1],
+  ["A Polícia Judiciária de Angola (PJA) foi criada pelo Decreto-Lei n.º 43125, de:",["27 de Julho de 1929","19 de Agosto de 1960","28 de Novembro de 1975","21 de Junho de 1986"],1],
+  ["Em que ano surgiu o primeiro órgão de investigação criminal em Angola (Secção de Investigação Criminal)?",["1867","1929","1960","1981"],1,"Diploma Legislativo n.º 126, de 27 de Julho de 1929."],
+  ["O dia 28 de Novembro é celebrado pela investigação criminal porque, em 1975:",["Foi criado o SIC","Tomaram posse os primeiros quadros nacionais da Polícia Judiciária","Angola aderiu à Interpol","Foi aprovado o Estatuto da Polícia Nacional"],1],
+  ["Angola aderiu à OIPC-Interpol em:",["1976","Outubro de 1982","1993","2014"],1],
+  ["Em 1986, a DNIC:",["Tornou-se autónoma","Foi integrada na Polícia Popular","Passou para o Ministério da Justiça","Foi extinta"],1],
+  ["No período colonial, o controlo de fronteiras era feito:",["Pela 4.ª Repartição da PSPA","Pelas Forças Armadas","Pela Polícia Judiciária","Pelos Bombeiros"],0,"PSPA = Polícia de Segurança Pública de Angola."],
+  ["Que nome teve o serviço de migração entre 1982 e 1997?",["SEF","DEFA","DNEFA","SME"],2,"DNEFA = Direcção Nacional de Emigração e Fronteiras de Angola."],
+  ["A designação «Serviço de Migração e Estrangeiros» (SME) é usada desde:",["1976","1982","1999","2014"],2],
+  ["Em 1890 foi criada a primeira organização formal de bombeiros em Angola, a:",["Associação de Bombeiros Voluntários de Luanda","Corpo Nacional de Bombeiros","Corpo de Salvação Pública de Angola","Serviço de Bombeiros de Angola"],0],
+  ["A fusão que deu origem ao SPCB (2010) ocorreu quando era Ministro do Interior:",["Sebastião Martins","Ângelo de Barros Veiga Tavares","Eugénio César Laborinho","Manuel Homem"],0],
+  ["Bravo Pereira Mendes ficou conhecido por ser o:",["10.º Comandante Nacional do SPCB","Primeiro Director Geral do SME","Primeiro Comandante Geral da PN","Director Geral do Serviço Penitenciário"],0,"Sucedeu a Manuel Matanda Lutango no comando nacional do SPCB."],
+  ["☑ Quais destes acontecimentos ocorreram em 1976?",["Instituição oficial do CPPA (28 de Fevereiro)","Criação do serviço de migração (19 de Abril)","Transformação da DNIC em SIC","Fusão da Protecção Civil com os Bombeiros"],[0,1],"A DNIC passou a SIC em 2014; a fusão que criou o SPCB foi em 2010."],
+  ["☑ Sobre Arnaldo Manuel Carlos, quais afirmações são verdadeiras?",["Foi Comandante Geral da Polícia Nacional (a partir de 2022)","Foi nomeado Secretário de Estado do Interior em Novembro de 2024","Foi o primeiro Director Geral do SIC","Foi Director Geral do SME"],[0,1]],
+  ["Segundo dados apresentados em 2026, o número de mulheres oficiais comissárias no MININT passou de 15 (2017) para:",["20","36","52","100"],2,"As mulheres representam cerca de 20% do efectivo (≈ 36 mil)."],
+ ]
+]},
+
 /* ---------------------------------------------------------------- V */
 {id:"patr", icon:"🇦🇴", nome:"Patriotismo e Civismo", lv:[
  [ // Básico
@@ -588,6 +642,8 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} 
 
 function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function isOk(q,u){ return q.multi ? (Array.isArray(u) && u.length===q.ans.length && u.every((x,i)=>x===q.ans[i])) : u===q.ans; }
+function ansTxt(q,a){ const l=Array.isArray(a)?a:[a]; return l.map(k=>LETTERS[k]+". "+esc(q.opts[k])).join(" · "); }
 function bestOf(mi,l){ return P.best[MODS[mi].id+"-"+l]; }
 function isUnlocked(mi,l){ if(P.cfg.free||l===0) return true; const b=bestOf(mi,l-1); return b!=null && b>=PASS; }
 function show(id){ ["home","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
@@ -627,7 +683,9 @@ function resetProgress(){ if(confirm("Apagar todo o progresso guardado?")){ P.be
 function mkQ(raw,mi,l){
   const [t,o,a,e] = raw;
   const idx = shuffle([0,1,2,3]);
-  const opts = idx.map(i=>o[i]); opts.push(NONE);
+  const opts = idx.map(i=>o[i]);
+  if(Array.isArray(a)) return { t, opts, ans: a.map(i=>idx.indexOf(i)).sort((x,y)=>x-y), multi:true, e, mi, l };
+  opts.push(NONE);
   return { t, opts, ans: a===4 ? 4 : idx.indexOf(a), e, mi, l };
 }
 function startLevel(mi,l){
@@ -655,7 +713,7 @@ let S = null;
 function run(qs,meta){ S={qs,meta,i:0,ans:new Array(qs.length).fill(null),locked:false,tid:null}; $("qTitle").textContent=meta.title; $("qTot").textContent=qs.length; show("quiz"); showQ(); }
 
 function showQ(){
-  clearInterval(S.tid); S.locked=false;
+  clearInterval(S.tid); S.locked=false; S.sel=[];
   const q=S.qs[S.i];
   $("qNum").textContent=S.i+1;
   $("prog").style.width=(S.i/S.qs.length*100)+"%";
@@ -663,6 +721,7 @@ function showQ(){
   updTally();
   $("qMod").textContent=`${MODS[q.mi].icon} ${MODS[q.mi].nome}`;
   $("qText").textContent=q.t;
+  $("qHint").classList.toggle("hidden",!q.multi);
   $("explain").innerHTML="";
   const box=$("opts"); box.innerHTML="";
   q.opts.forEach((o,k)=>{
@@ -673,7 +732,7 @@ function showQ(){
     box.appendChild(b);
   });
   $("nextBtn").disabled=true;
-  $("nextBtn").textContent = S.i===S.qs.length-1 ? "Terminar 🏁" : "Próxima ➡";
+  setNextLabel();
   const qb=$("qBox"); qb.classList.remove("fade"); void qb.offsetWidth; qb.classList.add("fade");
   // temporizador
   const T=P.cfg.time, tm=$("timer"); tm.classList.remove("warn");
@@ -687,8 +746,22 @@ function showQ(){
   } else { tm.style.display="none"; }
 }
 
+function setNextLabel(){
+  const q=S.qs[S.i];
+  $("nextBtn").textContent = (q.multi && P.cfg.fb && !S.locked) ? "Confirmar ✔" : S.i===S.qs.length-1 ? "Terminar 🏁" : "Próxima ➡";
+}
+
 function pick(k){
   if(S.locked) return;
+  const q=S.qs[S.i];
+  if(q.multi){
+    if(k>3) return;
+    const p=S.sel.indexOf(k); if(p>=0) S.sel.splice(p,1); else S.sel.push(k);
+    S.sel.sort((x,y)=>x-y);
+    [...$("opts").children].forEach((b,j)=>b.classList.toggle("sel",S.sel.includes(j)));
+    $("nextBtn").disabled=!S.sel.length;
+    return;
+  }
   S.ans[S.i]=k;
   if(P.cfg.fb){ reveal(); return; }
   [...$("opts").children].forEach((b,j)=>b.classList.toggle("sel",j===k));
@@ -698,28 +771,34 @@ function pick(k){
 function reveal(){
   S.locked=true; clearInterval(S.tid); $("timer").classList.remove("warn");
   const q=S.qs[S.i], u=S.ans[S.i];
-  [...$("opts").children].forEach((b,j)=>{ b.disabled=true; if(j===q.ans)b.classList.add("right"); else if(j===u)b.classList.add("wrong"); });
-  const ok=u===q.ans;
+  const A=q.multi?q.ans:[q.ans], U=Array.isArray(u)?u:[u];
+  [...$("opts").children].forEach((b,j)=>{ b.disabled=true; b.classList.remove("sel"); if(A.includes(j))b.classList.add("right"); else if(U.includes(j))b.classList.add("wrong"); });
+  const ok=isOk(q,u);
   const head = ok ? "✅ Correcto!" : (u===-1 ? "⏱ Tempo esgotado." : "❌ Errado.");
-  const body = (ok?"":` Resposta certa: <b>${LETTERS[q.ans]}. ${esc(q.opts[q.ans])}</b>.`) + (q.e?`<div style="margin-top:4px">💡 ${esc(q.e)}</div>`:"");
+  const body = (ok?"":` Resposta${q.multi?"s certas":" certa"}: <b>${ansTxt(q,q.ans)}</b>.`) + (q.e?`<div style="margin-top:4px">💡 ${esc(q.e)}</div>`:"");
   $("explain").innerHTML=`<div class="explain ${ok?"ok":"bad"}"><b>${head}</b>${body}</div>`;
-  updTally();
+  updTally(); setNextLabel();
   $("nextBtn").disabled=false; $("nextBtn").focus();
 }
 
 function updTally(){
   const t=$("qTally");
   if(!P.cfg.fb){ t.textContent="🔒 Correcção no fim"; return; }
-  let ok=0,bad=0; S.ans.forEach((u,i)=>{ if(u===null||(i===S.i&&!S.locked)) return; if(u===S.qs[i].ans) ok++; else bad++; });
+  let ok=0,bad=0; S.ans.forEach((u,i)=>{ if(u===null||(i===S.i&&!S.locked)) return; if(isOk(S.qs[i],u)) ok++; else bad++; });
   t.textContent=`✅ ${ok} · ❌ ${bad}`;
 }
 
 function onTimeout(){
-  if(S.ans[S.i]===null) S.ans[S.i]=-1;
+  if(S.ans[S.i]===null) S.ans[S.i]= S.sel.length ? [...S.sel] : -1;
   if(P.cfg.fb) reveal(); else nextQ();
 }
 
 function nextQ(){
+  const q=S.qs[S.i];
+  if(q.multi && !S.locked && S.ans[S.i]===null && S.sel.length){
+    S.ans[S.i]=[...S.sel];
+    if(P.cfg.fb){ reveal(); return; }
+  }
   clearInterval(S.tid);
   if(S.ans[S.i]===null) S.ans[S.i]=-1;
   S.i++;
@@ -745,7 +824,7 @@ document.addEventListener("keydown",e=>{
 function finish(){
   clearInterval(S.tid);
   const qs=S.qs, n=qs.length;
-  const ok=qs.filter((q,i)=>S.ans[i]===q.ans).length;
+  const ok=qs.filter((q,i)=>isOk(q,S.ans[i])).length;
   const pct=Math.round(ok/n*100);
   $("rTitle").textContent=S.meta.title;
   $("rOk").textContent=ok; $("rBad").textContent=n-ok; $("rPct").textContent=pct+"%";
@@ -756,7 +835,7 @@ function finish(){
 
   // estatísticas por módulo e nível
   const grp={};
-  qs.forEach((q,i)=>{ const k=q.mi+"-"+q.l; grp[k]=grp[k]||{mi:q.mi,l:q.l,ok:0,n:0}; grp[k].n++; if(S.ans[i]===q.ans)grp[k].ok++; });
+  qs.forEach((q,i)=>{ const k=q.mi+"-"+q.l; grp[k]=grp[k]||{mi:q.mi,l:q.l,ok:0,n:0}; grp[k].n++; if(isOk(q,S.ans[i]))grp[k].ok++; });
   const list=Object.values(grp).sort((a,b)=>a.mi-b.mi||a.l-b.l);
   // guardar melhores resultados (sessões que cobrem níveis inteiros)
   let unlockedNow=null;
@@ -791,7 +870,7 @@ function finish(){
 
   const nTo=qs.filter((q,i)=>S.ans[i]===-1).length;
   $("revFilter").innerHTML=`<option value="all">Todas (${n})</option><option value="ok">Só as certas (${ok})</option><option value="bad">Só as erradas (${n-ok})</option>`+(nTo?`<option value="to">Sem resposta (${nTo})</option>`:"");
-  $("sumGrid").innerHTML=qs.map((q,i)=>{const u=S.ans[i],c=u===q.ans?"ok":u===-1?"to":"bad";return `<a href="#rev${i}" class="${c}" title="${c==="ok"?"Certa":c==="to"?"Sem resposta":"Errada"}">${i+1}</a>`;}).join("");
+  $("sumGrid").innerHTML=qs.map((q,i)=>{const u=S.ans[i],c=isOk(q,u)?"ok":u===-1?"to":"bad";return `<a href="#rev${i}" class="${c}" title="${c==="ok"?"Certa":c==="to"?"Sem resposta":"Errada"}">${i+1}</a>`;}).join("");
   $("sumGrid").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();$("revFilter").value="all";renderReview();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth",block:"center"});};
   renderReview();
   show("result");
@@ -800,20 +879,20 @@ function finish(){
 function renderReview(){
   const f=$("revFilter").value||"all";
   $("review").innerHTML=S.qs.map((q,i)=>{
-    const u=S.ans[i], ok=u===q.ans;
+    const u=S.ans[i], ok=isOk(q,u);
     if((f==="ok"&&!ok)||(f==="bad"&&ok)||(f==="to"&&u!==-1)) return "";
     return `<div class="rev ${ok?"ok":"bad"}" id="rev${i}">
       <div><b style="color:var(--gold)">${i+1}.</b> ${ok?"✅":"❌"} <b>${esc(q.t)}</b></div>
       <div class="meta">${MODS[q.mi].icon} ${esc(MODS[q.mi].nome)} · <span class="lv${q.l}">${LV[q.l]}</span></div>
-      <div>A sua resposta: <b style="color:${ok?"#7ee2ad":"#ff9fa2"}">${u>=0?LETTERS[u]+". "+esc(q.opts[u]):"⏱ Tempo esgotado"}</b></div>
-      ${ok?"":`<div>Resposta certa: <b style="color:#7ee2ad">${LETTERS[q.ans]}. ${esc(q.opts[q.ans])}</b></div>`}
+      <div>A sua resposta: <b style="color:${ok?"#7ee2ad":"#ff9fa2"}">${u===-1||u===null?"⏱ Tempo esgotado":ansTxt(q,u)}</b></div>
+      ${ok?"":`<div>Resposta${q.multi?"s certas":" certa"}: <b style="color:#7ee2ad">${ansTxt(q,q.ans)}</b></div>`}
       ${q.e?`<div class="muted" style="margin-top:4px">💡 ${esc(q.e)}</div>`:""}
     </div>`;
   }).join("") || `<p class="muted">${f==="ok"?"Nenhuma resposta certa.":"Sem erros — parabéns! 🎉"}</p>`;
 }
 
 function retryWrong(){
-  const wrong=S.qs.filter((q,i)=>S.ans[i]!==q.ans).map(q=>{
+  const wrong=S.qs.filter((q,i)=>!isOk(q,S.ans[i])).map(q=>{
     // re-baralhar as opções A–D mantendo «Nenhuma» no fim
     const raw=[q.t,q.opts.slice(0,4),q.ans,q.e];
     return mkQ(raw,q.mi,q.l);
